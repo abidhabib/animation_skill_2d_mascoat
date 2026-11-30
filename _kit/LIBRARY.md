@@ -27,6 +27,6 @@ Early-20s hero, no facial hair: round face, big glossy eyes, tiny nose, spiky sw
 - Proportions (2026-11-30, user: "reduce characters height"): `look.squash` (rig.js hook) shortens torso + legs and keeps the head round and the same size. All `_v2` people, `lead_v2` and `lead_mooch2` use `squash: 0.78`. Numbers placed "on the head" with the old fixed offsets (ground - 300*s) sit a little high on these shorter people: use about ground - 250*s.
 
 ## Cast v2 restyle to the user's reference (2026-11-30): `docs/CAST_REFERENCE.png`
-- All `_v2` people + `lead_v2`: `headScale: 1.2` (bigger head, rig hook) + `squash: 0.76`, big dark glossy eyes, toothy grins on happy faces, hair per person (spiky, mop, curls, long, bob, pixie, sidepart, fade, bun, messybun, braidbun, bald), earrings, glasses, beanie (omar), beards (omar, ivo goatee; leon full), scarves (june, alma), hood (hero).
+- All `_v2` people + `lead_v2`: `headScale: 1.2` (bigger head, rig hook) + `squash: 0.76`, big dark glossy eyes, toothy grins on happy faces, hair per person (spiky, mop, curls, long, bob, pixie, sidepart, fade, bun, messybun, braidbun, bald), earrings, glasses, beanie (omar), beards (omar, ivo goatee; leon full), scarves (june, alma), hero: natural tousled hair, no hood (user 2026-11-30).
 - New outfits: `fresh` (hero coral hoodie), `overshirt` (sam), `vest` (niko), `tealtee` (omar).
 - Side view fixed: custom heads are no longer squeezed in profile; real profile skull, nose, one eye, short moustache. Sheets: `docs/CAST_V2.png`, `docs/CAST_V2_SIDE.png`, `docs/HERO_V2.png`.

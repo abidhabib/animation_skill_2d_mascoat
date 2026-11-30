@@ -43,10 +43,11 @@ function hairFront(g, o, H, HL, pr) {
     for (const [x, y, r] of [...(k === 'mop' ? MOP : CURLS).slice(1, 7), ...fr]) P(g, `M ${x - r * 0.45} ${y - r * 0.15} a ${r * 0.5} ${r * 0.5} 0 0 1 ${r * 0.75} -${r * 0.35}`, null, 2.2, HL);
     if (o.cowlick) { const d = 'M 4 -88 C -6 -102 16 -112 22 -100 C 27 -90 14 -86 12 -94 C 11 -98 16 -99 17 -96'; P(g, d, null, 5.5); P(g, d, null, 3, H); }
   }
-  if (k === 'spiky') {      // the young hero: big swept spikes, volume on top, tips over the forehead
-    P(g, pr ? 'M 52 -30 L 66 -50 L 48 -54 L 60 -78 L 32 -74 L 34 -102 L 6 -84 L -6 -110 L -24 -84 L -50 -96 L -50 -66 L -72 -60 L -58 -36 L -60 -10 C -40 -40 10 -50 52 -30 Z'
-      : 'M -58 -10 L -74 -34 L -56 -44 L -70 -72 L -40 -70 L -42 -100 L -14 -84 L 0 -114 L 16 -86 L 44 -102 L 42 -72 L 72 -74 L 58 -46 L 74 -30 L 56 -12 C 50 -30 38 -40 24 -42 L 18 -26 L 8 -44 L -6 -24 L -12 -46 C -30 -44 -50 -32 -58 -10 Z', H);
-    P(g, pr ? 'M 20 -62 C 30 -66 40 -62 48 -54 M -20 -72 C -4 -80 10 -80 22 -76' : 'M -40 -60 C -24 -76 -6 -80 10 -78 M 14 -66 C 26 -70 38 -66 46 -58 M -30 -50 C -20 -58 -10 -60 0 -58', null, 2.6, HL);
+  if (k === 'tousled') {    // the young hero: natural, soft tousled hair, side-swept fringe with a few loose locks
+    P(g, pr ? 'M 56 -22 C 60 -30 60 -40 54 -48 C 52 -74 30 -94 0 -98 C -30 -100 -56 -80 -60 -46 C -62 -24 -58 -8 -52 4 C -48 -24 -22 -44 14 -44 C 32 -44 46 -34 56 -22 Z'
+      : 'M -57 -4 C -63 -40 -56 -68 -36 -82 C -24 -98 0 -102 14 -96 C 32 -100 54 -88 57 -70 C 66 -56 64 -32 56 -12 C 53 -28 46 -38 36 -43 C 38 -35 36 -28 31 -24 C 25 -37 14 -44 1 -46 C 3 -38 -1 -31 -7 -27 C -11 -37 -19 -43 -29 -44 C -38 -40 -50 -26 -57 -4 Z', H);
+    P(g, pr ? 'M -30 -80 C -10 -90 20 -86 38 -70 M -40 -58 C -24 -68 0 -70 20 -64' : 'M -36 -70 C -20 -84 4 -88 24 -82 M 10 -64 C 24 -68 38 -62 46 -52 M -42 -50 C -32 -60 -18 -64 -6 -62', null, 2.6, HL);
+    P(g, pr ? 'M -8 -98 C -4 -108 8 -112 16 -106' : 'M -4 -100 C 0 -110 12 -113 20 -106 M 22 -98 C 28 -104 36 -104 40 -98', null, 4, H);
   }
   if (k === 'crop' || k === 'bun' || k === 'messybun' || k === 'braidbun') { const d = pr ? 'M 50 -26 C 50 -64 10 -80 -24 -74 C -48 -68 -58 -40 -56 -8 C -46 -32 -20 -44 10 -44 C 28 -44 42 -36 50 -26 Z' : 'M -53 -14 C -57 -58 -32 -76 0 -76 C 32 -76 57 -58 53 -14 C 44 -36 24 -46 0 -46 C -24 -46 -44 -36 -53 -14 Z'; P(g, d, H); P(g, 'M -28 -62 q 10 -6 20 -4 M 8 -66 q 12 -2 20 4', null, 2.2, HL);
     if (k === 'messybun' && !pr) P(g, 'M -46 -20 q -6 20 2 34 M 46 -20 q 6 20 -2 34', null, 3, H); }
@@ -168,8 +169,8 @@ export function toonHead(o = {}) {
   };
 }
 
-// the hero (user 2026-11-30: young face, complete revamp, style of docs/CAST_REFERENCE.png): spiky black hair, big eyes,
-// coral hoodie over a white tee. mooch2 stays available as lead_mooch2.
-export const young = toonHead({ hair: 'spiky', hairCol: '#22191e', browTh: 0.8, nose: 0.7, mouthY: 31, hood: '#d9502f' });
+// the hero (user 2026-11-30: young face, complete revamp, style of docs/CAST_REFERENCE.png): natural tousled dark hair, big eyes,
+// coral jacket over a white tee. mooch2 stays available as lead_mooch2.
+export const young = toonHead({ hair: 'tousled', hairCol: '#2a1d1c', browTh: 0.8, nose: 0.7, mouthY: 31 });   // natural hair, no hood (user 2026-11-30)
 export const mooch2 = toonHead({ hair: 'mop', hairCol: '#2b1b1c', cowlick: true, moustache: 'curl', freckles: true });
 export const HERO_HEADS = { mooch2, young };
