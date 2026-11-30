@@ -31,17 +31,29 @@ for (const [k, face] of Object.entries(COOL_FACES)) Cast.people['om_' + k] = ['O
 
 // REVAMPED Thinkle hero (2026-11-30): MOOCH 2.0 head + signature outfit (teal bomber over a mustard tee). cast.c19 = ['lead_v2', 'thinkle']
 Cast.outfits.thinkle = ['Teal bomber', 'jacket', '#2f8f8a', '#33384a', '#f2b33a'];
-Cast.outfits.fresh = ['Coral bomber', 'jacket', '#e2583e', '#3c5a88', '#f6f1e6'];   // young hero: coral bomber, white tee, blue jeans
-Cast.people.lead_v2 = ['Main character v3 (young)', 'fresh', { head: HERO_HEADS.young, skin: '#f7d2b4', shade: '#d9a585', hair: '#2a1d22', height: 0.97, build: 0.94, squash: 0.78 }];
+Cast.outfits.fresh = ['Coral hoodie', 'jacket', '#e2583e', '#34548a', '#f6f1e6'];   // young hero: coral hoodie, white tee, blue jeans
+Cast.people.lead_v2 = ['Main character v3 (young)', 'fresh', { head: HERO_HEADS.young, skin: '#f7d2b4', shade: '#d9a585', hair: '#22191e', height: 0.97, build: 0.94, headScale: 1.2, squash: 0.76 }];
 Cast.people.lead_mooch2 = ['Main character, Mooch 2.0', 'thinkle', { head: HERO_HEADS.mooch2, height: 1, build: 1.02, squash: 0.78 }];
 
-// UPGRADED cast (2026-11-30): every person also exists as '<id>_v2' with the new round toon head (same skin, hair colour, build, outfit).
-const V2 = { niko: { hair: 'fade', stubble: true }, ines: { hair: 'bob', lashes: true, freckles: true }, tess: { hair: 'bun', lashes: true, glasses: true },
-  omar: { hair: 'crop', moustache: 'plain', stubble: true }, mara: { hair: 'wave', lashes: true }, leon: { hair: 'fade', glasses: true, aged: true, moustache: 'plain' },
-  june: { hair: 'bun', lashes: true, aged: true }, ivo: { hair: 'wave', moustache: 'plain', stubble: true }, alma: { hair: 'bob', glasses: true, aged: true, lashes: true },
-  mom: { hair: 'bob', lashes: true }, sam: { hair: 'curls' }, dad: { hair: 'crop', glasses: true, aged: true, moustache: 'plain' },
-  youngdad: { hair: 'crop', glasses: true, moustache: 'plain' }, mia: { hair: 'bun', lashes: true, freckles: true }, kid: { hair: 'mop', cowlick: true, freckles: true } };
-for (const [id, o] of Object.entries(V2)) { const [name, outfit, f] = Cast.people[id]; Cast.people[id + '_v2'] = [name + ' (v2)', outfit, { ...f, squash: 0.78, head: toonHead({ ...o, hairCol: f.hair }) }]; }
+// UPGRADED cast (2026-11-30): every person also exists as '<id>_v2' in the new style of docs/CAST_REFERENCE.png:
+// bigger round head (headScale), shorter body (squash), big glossy eyes, own hair + accessories, some new outfits.
+Object.assign(Cast.outfits, {
+  overshirt: ['Sand overshirt', 'jacket', '#e2c99a', '#6f7f5a', '#2f6f74'],
+  vest: ['Utility vest', 'jacket', '#4f5f4a', '#7d8058', '#efe6cf'],
+  tealtee: ['Teal tee', 'tee', '#2f8285', '#2e3240', '#2f8285'],
+});
+const BODY = { headScale: 1.2, squash: 0.76 };
+const V2 = {
+  kid: [{ hair: 'mop', freckles: true }], mom: [{ hair: 'long', lashes: true, earrings: true }],
+  dad: [{ hair: 'sidepart', glasses: true, aged: true, moustache: 'plain' }], sam: [{ hair: 'curls' }, 'overshirt'],
+  mia: [{ hair: 'messybun', lashes: true, earrings: true }], youngdad: [{ hair: 'sidepart', glasses: true, moustache: 'plain' }],
+  niko: [{ hair: 'fade' }, 'vest'], ines: [{ hair: 'long', glasses: true, lashes: true, earrings: true }],
+  tess: [{ hair: 'braidbun', glasses: true, lashes: true, earrings: true }], omar: [{ beanie: '#2c2a30', moustache: 'plain', beard: 'goatee' }, 'tealtee'],
+  mara: [{ hair: 'pixie', lashes: true, earrings: true }], leon: [{ hair: 'bald', glasses: true, aged: true, beard: 'full', moustache: 'plain' }],
+  june: [{ hair: 'bun', lashes: true, aged: true, scarf: '#e8b13a' }], ivo: [{ hair: 'sidepart', moustache: 'plain', beard: 'goatee' }],
+  alma: [{ hair: 'bob', glasses: true, aged: true, lashes: true, earrings: true, scarf: '#8f9a5c' }],
+};
+for (const [id, [o, outfit]] of Object.entries(V2)) { const [name, usual, f] = Cast.people[id]; Cast.people[id + '_v2'] = [name + ' (v2)', outfit || usual, { ...f, ...BODY, head: toonHead({ ...o, hairCol: f.hair }) }]; }
 
 for (const [k, head] of Object.entries(NEW_HEADS)) Cast.people['om_' + k] = ['Ordinary Mind, ' + k, 'rebel', { head }];
 
