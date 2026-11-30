@@ -608,7 +608,7 @@
   // empty set: a rich environment plus characters, close-ups, pop-up board — the workhorse for dialogue scenes
   S.stage = {
     svg: ({ o, id }) => (o.platform === "cloud" ? `<g>${[[300, 1030, 330], [650, 1050, 380], [1050, 1040, 360], [1450, 1050, 340], [1780, 1030, 300]].map(([x, y, r]) => `<ellipse cx="${x + 10}" cy="${y + 20}" rx="${r}" ry="140" fill="#cbe5f6"/><ellipse cx="${x}" cy="${y}" rx="${r}" ry="140" fill="#fff" stroke="${INK}" stroke-width="5"/>`).join("")}</g>` : "")
-      + (o.board ? `<g transform="translate(${o.board.x || 960},${o.board.y || 230})"><g id="${id("board")}">${card(1000, 300, "#10162e", 22)}${txt(o.board.text, 0, 30, fit(o.board.text, 100, 900), "#8dff8a")}${o.board.sub ? txt(o.board.sub, 0, 110, 56, "#ffd84d") : ""}<g transform="translate(-440,-90)">${ICONS.gmark(0.9)}</g></g></g>` : ""),
+      + (o.board ? `<g transform="translate(${o.board.x || 960},${o.board.y || 230})"><g id="${id("board")}">${card(1000, 300, "#10162e", 22)}${txt(o.board.text, 0, 30, fit(o.board.text, 100, 900), "#8dff8a")}${o.board.sub ? txt(o.board.sub, 0, 110, 56, "#ffd84d") : ""}${o.brand || o.board.mark ? `<g transform="translate(-440,-90)">${ICONS.gmark(0.9)}</g>` : ""}</g></g>` : ""),
     build(tl, { o, id }) { if (o.board) pop(tl, `#${id("board")}`, (o.t || {}).board || 0.8); },
   };
 
