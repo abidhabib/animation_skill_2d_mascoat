@@ -2176,7 +2176,7 @@
   for (const [k, face] of Object.entries(COOL_FACES)) Cast.people["om_" + k] = ["Ordinary Mind, " + k, "rebel", { face }];
   Cast.outfits.thinkle = ["Teal bomber", "jacket", "#2f8f8a", "#33384a", "#f2b33a"];
   Cast.outfits.fresh = ["Coral hoodie", "jacket", "#e2583e", "#34548a", "#f6f1e6"];
-  Cast.people.lead_v2 = ["Main character v3 (young)", "fresh", { head: HERO_HEADS.young, skin: "#f7d2b4", shade: "#d9a585", hair: "#22191e", height: 0.97, build: 0.94, headScale: 1.2, squash: 0.76 }];
+  Cast.people.lead_v2 = ["Main character v3 (young)", "fresh", { head: HERO_HEADS.young, toon: { hair: "tousled", browTh: 0.8, nose: 0.7, mouthY: 31 }, skin: "#f7d2b4", shade: "#d9a585", hair: "#22191e", height: 0.97, build: 0.94, headScale: 1.2, squash: 0.76 }];
   Cast.people.lead_mooch2 = ["Main character, Mooch 2.0", "thinkle", { head: HERO_HEADS.mooch2, height: 1, build: 1.02, squash: 0.78 }];
   Object.assign(Cast.outfits, {
     overshirt: ["Sand overshirt", "jacket", "#e2c99a", "#6f7f5a", "#2f6f74"],
@@ -2203,15 +2203,29 @@
   };
   for (const [id, [o, outfit]] of Object.entries(V2)) {
     const [name, usual, f] = Cast.people[id];
-    Cast.people[id + "_v2"] = [name + " (v2)", outfit || usual, { ...f, ...BODY, head: toonHead({ ...o, hairCol: f.hair }) }];
+    Cast.people[id + "_v2"] = [name + " (v2)", outfit || usual, { ...f, ...BODY, toon: o, head: toonHead({ ...o, hairCol: f.hair }) }];
   }
   for (const [k, head] of Object.entries(NEW_HEADS)) Cast.people["om_" + k] = ["Ordinary Mind, " + k, "rebel", { head }];
   var ACTIONS = [...R.POSE_NAMES, "conceal"];
   var EMOTION_NAMES = Object.keys(R.EMOTIONS);
   var PEOPLE = Cast.people;
   var OUTFITS = Cast.outfits;
+  var hexMix = (a, b, k) => {
+    const p = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+    const A = p(a), B = p(b);
+    return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, "0")).join("");
+  };
   var rigFor = (cast) => {
     const [person, outfit] = cast?.c19 || ["lead_mooch", "original"];
+    const gk = Math.round((cast?.grey || 0) * 8) / 8, f = Cast.people[person]?.[2];
+    if (gk > 0 && f?.toon) {
+      const id = person + "@grey" + gk;
+      if (!Cast.people[id]) {
+        const hair = hexMix(f.hair, "#d2d2d6", gk);
+        Cast.people[id] = [Cast.people[person][0], Cast.people[person][1], { ...f, hair, head: toonHead({ ...f.toon, hairCol: hair, aged: f.toon.aged || gk >= 0.75 }) }];
+      }
+      return Cast.rig(id, outfit);
+    }
     return Cast.rig(person, outfit);
   };
   var FIT = 0.365;

@@ -30,3 +30,4 @@ Early-20s hero, no facial hair: round face, big glossy eyes, tiny nose, spiky sw
 - All `_v2` people + `lead_v2`: `headScale: 1.2` (bigger head, rig hook) + `squash: 0.76`, big dark glossy eyes, toothy grins on happy faces, hair per person (spiky, mop, curls, long, bob, pixie, sidepart, fade, bun, messybun, braidbun, bald), earrings, glasses, beanie (omar), beards (omar, ivo goatee; leon full), scarves (june, alma), hero: natural tousled hair, no hood (user 2026-11-30).
 - New outfits: `fresh` (hero coral hoodie), `overshirt` (sam), `vest` (niko), `tealtee` (omar).
 - Side view fixed: custom heads are no longer squeezed in profile; real profile skull, nose, one eye, short moustache. Sheets: `docs/CAST_V2.png`, `docs/CAST_V2_SIDE.png`, `docs/HERO_V2.png`.
+- Ageing: `greyed(cast, k)` (finfx) now also greys the new-style people (`cast.grey`, 8 cached steps, age lines from 0.75). Used by V03 Clip 21 remake.

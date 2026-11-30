@@ -32,7 +32,7 @@ for (const [k, face] of Object.entries(COOL_FACES)) Cast.people['om_' + k] = ['O
 // REVAMPED Thinkle hero (2026-11-30): MOOCH 2.0 head + signature outfit (teal bomber over a mustard tee). cast.c19 = ['lead_v2', 'thinkle']
 Cast.outfits.thinkle = ['Teal bomber', 'jacket', '#2f8f8a', '#33384a', '#f2b33a'];
 Cast.outfits.fresh = ['Coral hoodie', 'jacket', '#e2583e', '#34548a', '#f6f1e6'];   // young hero: coral hoodie, white tee, blue jeans
-Cast.people.lead_v2 = ['Main character v3 (young)', 'fresh', { head: HERO_HEADS.young, skin: '#f7d2b4', shade: '#d9a585', hair: '#22191e', height: 0.97, build: 0.94, headScale: 1.2, squash: 0.76 }];
+Cast.people.lead_v2 = ['Main character v3 (young)', 'fresh', { head: HERO_HEADS.young, toon: { hair: 'tousled', browTh: 0.8, nose: 0.7, mouthY: 31 }, skin: '#f7d2b4', shade: '#d9a585', hair: '#22191e', height: 0.97, build: 0.94, headScale: 1.2, squash: 0.76 }];
 Cast.people.lead_mooch2 = ['Main character, Mooch 2.0', 'thinkle', { head: HERO_HEADS.mooch2, height: 1, build: 1.02, squash: 0.78 }];
 
 // UPGRADED cast (2026-11-30): every person also exists as '<id>_v2' in the new style of docs/CAST_REFERENCE.png:
@@ -53,14 +53,18 @@ const V2 = {
   june: [{ hair: 'bun', lashes: true, aged: true, scarf: '#e8b13a' }], ivo: [{ hair: 'sidepart', moustache: 'plain', beard: 'goatee' }],
   alma: [{ hair: 'bob', glasses: true, aged: true, lashes: true, earrings: true, scarf: '#8f9a5c' }],
 };
-for (const [id, [o, outfit]] of Object.entries(V2)) { const [name, usual, f] = Cast.people[id]; Cast.people[id + '_v2'] = [name + ' (v2)', outfit || usual, { ...f, ...BODY, head: toonHead({ ...o, hairCol: f.hair }) }]; }
+for (const [id, [o, outfit]] of Object.entries(V2)) { const [name, usual, f] = Cast.people[id]; Cast.people[id + '_v2'] = [name + ' (v2)', outfit || usual, { ...f, ...BODY, toon: o, head: toonHead({ ...o, hairCol: f.hair }) }]; }
 
 for (const [k, head] of Object.entries(NEW_HEADS)) Cast.people['om_' + k] = ['Ordinary Mind, ' + k, 'rebel', { head }];
 
 export const ACTIONS = [...R.POSE_NAMES, 'conceal'];
 export const EMOTION_NAMES = Object.keys(R.EMOTIONS);
 export const PEOPLE = Cast.people, OUTFITS = Cast.outfits;
-export const rigFor = (cast) => { const [person, outfit] = cast?.c19 || ['lead_mooch', 'original']; return Cast.rig(person, outfit); };
+const hexMix = (a, b, k) => { const p = (c) => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); const A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * k).toString(16).padStart(2, '0')).join(''); };
+// cast.grey (0..1, set by finfx greyed()): new-style people get greyer hair (and age lines from 0.75), in 8 cached steps
+export const rigFor = (cast) => { const [person, outfit] = cast?.c19 || ['lead_mooch', 'original']; const gk = Math.round((cast?.grey || 0) * 8) / 8, f = Cast.people[person]?.[2];
+  if (gk > 0 && f?.toon) { const id = person + '@grey' + gk; if (!Cast.people[id]) { const hair = hexMix(f.hair, '#d2d2d6', gk); Cast.people[id] = [Cast.people[person][0], Cast.people[person][1], { ...f, hair, head: toonHead({ ...f.toon, hairCol: hair, aged: f.toon.aged || gk >= 0.75 }) }]; } return Cast.rig(id, outfit); }
+  return Cast.rig(person, outfit); };
 
 const FIT = 0.365;                       // rig units -> our figure units (a standing figure is ~270 tall at s = 1)
 const FACE_R = 88, HEAD_Y = 636;         // rig head radius and head height above the ground

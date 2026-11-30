@@ -6,7 +6,7 @@ import { blink, headNum, camEase } from '/engine/storyfx.js';
 
 export const GREEN = '#8dffc8', RED = '#ff8a7a', GOLD = '#ffe28a', INK = '#1b1424';
 export const Y2K = { ...HERO, top: '#f4f0e6', topDark: '#d8d0c0', collar: '#c8c0b0', legs: '#3a3a4a', sleeves: null };   // the 2000 you (white office shirt)
-export const greyed = (cast, k) => ({ ...cast, hairColor: mix(cast.hairColor, '#c8c8cc', k), stache: cast.stache, beardColor: mix(cast.hairColor, '#d8d8dc', k) });
+export const greyed = (cast, k) => ({ ...cast, grey: k, hairColor: mix(cast.hairColor, '#c8c8cc', k), stache: cast.stache, beardColor: mix(cast.hairColor, '#d8d8dc', k) });
 export function mix(a, b, k) { const p = (c) => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); const A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * clamp(k, 0, 1)).toString(16).padStart(2, '0')).join(''); }
 export const zoomed = (g, c, fn) => { g.save(); g.translate(E.W / 2 + c.x, E.H / 2 + c.y); g.scale(c.z, c.z); g.translate(-E.W / 2, -E.H / 2); fn(); g.restore(); };
 export const pop = (t, t0, d = 0.35) => ease.outBack(prog(t, t0, t0 + d));
