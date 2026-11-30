@@ -160,9 +160,9 @@ reg('h', { draw(g, t, info) { const tp = at(info, 'person', 1.35), t6 = at(info,
   cam(g, t, info.dur, [1.0, 0.45, 0.5], [1.1, 0.58, 0.48], () => { flat(g, '#f8f4ee'); floorAt(g, 920, '#d4a674'); for (let i = 0; i < 14; i++) seg(g, [[i * 190 - 200, 920], [i * 220 - 400, 1100]], 4, 'rgba(120,70,30,.35)');
     box(g, 700, 70, 1180, 70, '#e8643c', 16); text(g, 'FUTURE YOU: SOLO SHOW', 1290, 107, { size: 52, color: '#ffffff' });
     const frame = (x, y, w, h, bg, k, art) => { if (k <= 0) return; g.save(); g.translate(x, y); g.scale(k, k); box(g, -w / 2 - 22, -h / 2 - 22, w + 44, h + 44, '#e8b83c', 12, 8); box(g, -w / 2, -h / 2, w, h, bg, 6, 6); art(); g.restore(); };
-    frame(850, 330, 210, 250, '#8fd4f8', ease.outBack(prog(t, tp + 0.1, tp + 0.4)), () => { circle(g, 35, -55, 30, '#ffe27a'); poly(g, [[-95, 110], [-20, -10], [50, 110]], '#2f9a80', 5); });
-    frame(850, 660, 210, 220, '#ffc0b0', ease.outBack(prog(t, tp + 0.3, tp + 0.6)), () => { creature(g, 0, 80, 0.7, t, { glow: false, color: '#8a7af0' }); });
-    frame(1780, 480, 150, 430, '#c8b8f8', ease.outBack(prog(t, tp + 0.5, tp + 0.8)), () => { for (let i = 0; i < 5; i++) circle(g, Math.sin(i * 2) * 35, -160 + i * 80, 34, ['#ff6a8a', '#ffd04a', '#3ac0ac'][i % 3]); });
+    frame(850, 330, 210, 250, '#8fd4f8', ease.outBack(prog(t, 0.1, 0.4)), () => { circle(g, 35, -55, 30, '#ffe27a'); poly(g, [[-95, 110], [-20, -10], [50, 110]], '#2f9a80', 5); });
+    frame(850, 660, 210, 220, '#ffc0b0', ease.outBack(prog(t, 0.3, 0.6)), () => { creature(g, 0, 80, 0.7, t, { glow: false, color: '#8a7af0' }); });
+    frame(1780, 480, 150, 430, '#c8b8f8', ease.outBack(prog(t, 0.5, 0.8)), () => { for (let i = 0; i < 5; i++) circle(g, Math.sin(i * 2) * 35, -160 + i * 80, 34, ['#ff6a8a', '#ffd04a', '#3ac0ac'][i % 3]); });
     frame(1350, 520, 540, 600, '#aee8f0', ease.outBack(prog(t, tp - 0.15, tp + 0.3)), () => { for (let i = 0; i < 12; i++) { const a = i * Math.PI / 6 + t * 0.2; poly(g, [[0, -60], [Math.cos(a) * 270, -60 + Math.sin(a) * 270], [Math.cos(a + 0.22) * 270, -60 + Math.sin(a + 0.22) * 270]], '#d4f6fa', 0); }
       drawToon(g, { x: -40, y: 285, s: 2.0, cast: HERO, action: 'handsHips', t, facing: 1, yaw: 0.3, expr: 'proud' }); D.trophy(g, 160, 270, 1.15, { t }); });
     drawToon(g, { x: 340, y: 1010, s: 2.8, cast: HERO, action: 'idle', t, facing: 1, yaw: 0.65, expr: t < t6 ? 'hopeful' : 'disappointed', look: [0.8, -0.3] });
