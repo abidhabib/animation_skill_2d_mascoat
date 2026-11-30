@@ -44,3 +44,5 @@ reg('thumbD1', design({ left: ['#fff3b8', '#ffbe2e', '#e06a08'], rays: 0.4, left
 reg('thumbD2', design({ left: ['#d8fff4', '#25d3bc', '#056a78'], rays: 0.35, leftShade: '#003a44', leftRim: '#e8fff8', leftText: '#d8fff2', right: ['#c41c34', '#5c0620', '#16020c'], rightShade: '#2a0220', rightKey: '#ff9a30', rightRim: '#ff4a3a', rightTop: '#ff8a6a', rightText: '#ff2416', badge: '#c41c34' }));
 // 3: sunny sky vs electric purple
 reg('thumbD3', design({ left: ['#ffffff', '#5cc8ff', '#0a62cc'], rays: 0.4, leftShade: '#062a6a', leftRim: '#ffffff', leftText: '#cdeeff', right: ['#8a2ad0', '#350a6a', '#0c021e'], rightShade: '#14043a', rightKey: '#ff4ab0', rightRim: '#e04aff', rightTop: '#fff27a', rightText: '#ffc400', badge: '#8a2ad0' }));
+// 4 (user pick): D1's golden day + D3's purple night
+reg('thumbD4', design({ left: ['#fff3b8', '#ffbe2e', '#e06a08'], rays: 0.4, leftShade: '#7a2a00', leftRim: '#fff6c8', leftText: '#fff1c0', right: ['#8a2ad0', '#350a6a', '#0c021e'], rightShade: '#14043a', rightKey: '#ff4ab0', rightRim: '#e04aff', rightTop: '#fff27a', rightText: '#ffc400', badge: '#8a2ad0' }));
