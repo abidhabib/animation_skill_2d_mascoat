@@ -1,7 +1,7 @@
 # Voices (Fish Audio)
 
 ## NEWEST RULE (user 2026-11-26, wins over everything below)
-- **"Abid's Fav" is retired. Never use it.**
+- **"Abid's Fav" is retired. Never use it.** Only exception: **V07 - Running From** is narrated by Abid's Fav `4de5245b355c4974a0c71baf01775d48` (user 2026-11-30).
 - Main narrator on BOTH channels: **facty! fact attack adventures** `f8fb3d11726f44849b9ebc07f499abe6`. Full casting per channel: `channels/THINKLE_SHOW.md`, `channels/ORDINARY_MIND.md`.
 
 ## CURRENT MAIN VOICE + HARD RULES (user, 2026-11-20 - this block wins over anything older below)
