@@ -586,7 +586,7 @@
   // ---- Character 19 cast (GrowKaz rig, 46 emotions, 43 actions) inside our SVG scenes. Needs assets/char19.bundle.js.
   // Markup: T.c19({ id, x, y, s }) -> a canvas layer whose GROUND point is (x, y); a standing figure is ~270*s tall.
   //   Put it inside the camera group like any T.char string, so it zooms and pans with the scene.
-  // Acting: T.c19Play(tl, id, { who:'lead_mooch', outfit:'original', facing:1, t0:0, dur,
+  // Acting: T.c19Play(tl, id, { who:'lead_v2', outfit (optional: defaults to the person's own clothes), facing:1, t0:0, dur,
   //   act:[[0,'idle'],[1.2,'wave'],[2.6,'explain']],  expr:[[0,'happy'],[2,'mockShock']],  talk:[[0.4,1.8],[2.2,3]], look:[x,y] })
   //   act/expr times are seconds from t0. who = any C19.PEOPLE id (lead_mooch hero, om_strategist, mom, dad, sam, mia, kid, tess...).
   function c19({ id, x, y, s = 1 }) {
@@ -598,7 +598,7 @@
     const C = window.C19; if (!C) throw new Error('char19.bundle.js not loaded');
     const cv = document.getElementById(id + '-cv'), g = cv.getContext('2d');
     const s = cv.width / 2 / 520, W = 520 * s, H = 470 * s, t0 = o.t0 || 0, dur = o.dur || 4;
-    const cast = { c19: [o.who || 'lead_mooch', o.outfit || 'original'] };
+    const who = o.who || 'lead_mooch', cast = { c19: [who, o.outfit || (C.PEOPLE[who] || [])[1] || 'original'] };   // outfit defaults to the person's own
     const at = (keys, t, def) => { let v = def; for (const [k, val] of keys || []) if (t >= k) v = val; return v; };
     const talking = (t) => typeof o.talk === 'function' ? o.talk(t) : (o.talk || []).some(([a, b]) => t >= a && t < b);
     const draw = (t) => {
