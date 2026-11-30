@@ -6,6 +6,7 @@ import { D } from '/engine/props2d.js';
 import { POP } from '/engine/popups.js';
 import { creature } from '/engine/creature.js';
 import { INK, W, H, box, poly, flat, floorAt, at, room, bed, hero, heldPhone, chair } from '/engine/v07.js';
+import { sky, deep } from '/engine/skies.js';
 
 const SKIN = '#f6d0b0';
 const pillow = (g, x, y, s, rot = 0) => { g.save(); g.translate(x, y); g.rotate(rot); g.scale(s, s); box(g, -130, -75, 260, 150, '#ffffff', 70, 8); seg(g, [[-80, -30], [-50, -8]], 6, '#c8c4e0'); seg(g, [[78, 28], [48, 10]], 6, '#c8c4e0'); g.restore(); };
@@ -44,7 +45,7 @@ reg('d', { draw(g, t, info) { cam(g, t, info.dur, [1.12, 0.55, 0.55], [1.0, 0.5,
 
 // e: then a message appears on your phone
 reg('e', { draw(g, t, info) { const tm = at(info, 'message', 0.4);
-  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.12, 0.5, 0.52], () => { flat(g, ['#8a9cf0', '#6a78d0', '#4a58a8']); box(g, -100, 760, 2120, 400, '#f4f0ff', 120, 9); for (let i = 0; i < 7; i++) seg(g, [[i * 320, 800], [i * 320 + 120, 1100]], 6, '#d4cce8');
+  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.12, 0.5, 0.52], () => { deep(g, t, 'indigo'); box(g, -100, 760, 2120, 400, '#f4f0ff', 120, 9); for (let i = 0; i < 7; i++) seg(g, [[i * 320, 800], [i * 320 + 120, 1100]], 6, '#d4cce8');
     const bz = t > tm ? Math.sin(t * 70) * 10 * Math.exp(-(t - tm) * 1.6) : 0;
     g.save(); g.translate(960 + bz, 640); g.rotate(-0.06); box(g, -220, -420, 440, 820, '#1e1c26', 64, 10); box(g, -196, -392, 392, 764, t > tm ? '#bfe6ff' : '#3a4060', 44, 0); box(g, -60, -405, 120, 26, '#1e1c26', 13, 0);
       const k = ease.outBack(prog(t, tm, tm + 0.35)); if (k > 0) { g.translate(0, -90); g.scale(k, k); box(g, -240, -105, 480, 210, '#ffffff', 40, 8); circle(g, -160, 0, 54, '#e8643c'); text(g, '!', -160, 2, { size: 74, color: '#ffffff' }); text(g, 'New message', 50, -26, { size: 50, color: INK }); seg(g, [[-70, 40], [180, 40]], 14, '#c8c4d8'); } g.restore();
@@ -52,7 +53,7 @@ reg('e', { draw(g, t, info) { const tm = at(info, 'message', 0.4);
 
 // f: art school applications close Friday, 11:59 PM
 reg('f', { draw(g, t, info) { const ta = at(info, 'art', 0.1), tf = at(info, 'friday', 1.65), te = at(info, 'eleven', 2.15);
-  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.08, 0.5, 0.5], () => { flat(g, ['#fff0dc', '#ffcfae', '#f49c90']);
+  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.08, 0.5, 0.5], () => { deep(g, t, 'crimson');
     const k = ease.outBack(prog(t, ta, ta + 0.35)); g.save(); g.translate(960, 560); g.scale(k, k); box(g, -640, -420, 1280, 840, '#fffdf8', 40, 10); box(g, -640, -420, 1280, 210, '#3a48a8', 40, 10);
       text(g, 'ART SCHOOL', 0, -345, { size: 104, color: '#ffffff' }); text(g, 'applications close', 0, -255, { size: 56, color: '#cfd8ff' });
       const kf = ease.outBack(prog(t, tf, tf + 0.3)); if (kf > 0) { g.save(); g.translate(0, -40); g.scale(kf, kf); text(g, 'FRIDAY', 0, 0, { size: 230, color: '#e8432e' }); g.restore(); }
@@ -66,19 +67,19 @@ const slots = (g, t, t0s, filled) => { for (let i = 0; i < 5; i++) { const k = e
     if (filled) art(g, i); else { g.setLineDash([20, 16]); g.strokeStyle = '#9aa8c0'; g.lineWidth = 7; rr(g, -115, -165, 230, 330, 14); g.stroke(); g.setLineDash([]); text(g, '?', 0, 0, { size: 150, color: '#9aa8c0' }); }
     circle(g, 0, -200, 38, '#3a48a8'); text(g, String(i + 1), 0, -198, { size: 46, color: '#ffffff' }); g.restore(); } };
 reg('g', { draw(g, t, info) { const tf = at(info, 'five', 0.1), tn = at(info, 'need', 1.25);
-  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.08, 0.5, 0.48], () => { flat(g, ['#d8fbf2', '#9fe4d8', '#5cc0c4']); slots(g, t, [0, 1, 2, 3, 4].map((i) => tf + i * 0.14), false);
+  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.08, 0.5, 0.48], () => { deep(g, t, 'teal'); slots(g, t, [0, 1, 2, 3, 4].map((i) => tf + i * 0.14), false);
     const k = ease.outBack(prog(t, tn, tn + 0.3)); if (k > 0) { g.save(); g.translate(960, 200); g.scale(k, k); box(g, -430, -80, 860, 160, '#3a48a8', 40, 9); text(g, 'YOU NEED 5', 0, 4, { size: 100, color: '#ffffff' }); g.restore(); } }); } });
 
 // h: it's Monday. you have exactly zero.
 reg('h', { draw(g, t, info) { const tm = at(info, 'monday', 0.2), th = at(info, 'you', 0.85), tz = at(info, 'zero', 1.75);
-  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.07, 0.5, 0.5], () => { flat(g, ['#eef6ff', '#cfe0fa', '#a8bcec']);
+  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.07, 0.5, 0.5], () => { deep(g, t, 'navy');
     ['MON', 'TUE', 'WED', 'THU', 'FRI'].forEach((d, i) => { const x = 330 + i * 315, on = (i === 0 && t > tm) || i === 4, lift = i === 0 && t > tm ? -30 * ease.outBack(prog(t, tm, tm + 0.3)) : 0; box(g, x - 135, 150 + lift, 270, 300, '#fffdf8', 26, 9); box(g, x - 135, 150 + lift, 270, 90, i === 4 ? '#e8432e' : on ? '#3a48a8' : '#9aa8c0', 26, 9); text(g, d, x, 197 + lift, { size: 54, color: '#ffffff' });
       if (i === 0 && t > tm) text(g, 'today', x, 345 + lift, { size: 66, color: '#3a48a8' }); if (i === 4) text(g, 'due', x, 345, { size: 74, color: '#e8432e' }); });
     if (t > th - 0.1) { const k = ease.outBack(prog(t, th - 0.1, th + 0.25)); g.save(); g.translate(960, 740); g.scale(k, k); box(g, -520, -170, 1040, 340, '#fffdf8', 40, 10); text(g, 'drawings done', 0, -90, { size: 66, color: INK });
       const kz = ease.outBack(prog(t, tz, tz + 0.3)); text(g, kz > 0 ? '0 / 5' : '_ / 5', 0, 55 , { size: 170 + 20 * Math.max(0, 1 - (t - tz) * 3) * (t > tz ? 1 : 0), color: kz > 0 ? '#e8432e' : '#9aa8c0' }); g.restore(); } }); } });
 
 // i: this application has been sitting on your desk for three months
-const woodDesk = (g) => { flat(g, ['#e8b078', '#cf9058', '#a86a40']); for (let i = 0; i < 7; i++) seg(g, [[-100, 80 + i * 165], [2020, 130 + i * 165]], 5, 'rgba(90,48,20,.35)'); };
+const woodDesk = (g) => { flat(g, ['#b8683a', '#84402c', '#3c1c34']); for (let i = 0; i < 7; i++) seg(g, [[-100, 80 + i * 165], [2020, 130 + i * 165]], 5, 'rgba(90,48,20,.35)'); };
 reg('i', { draw(g, t, info) { const tt = at(info, 'three', 2.15);
   cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.14, 0.45, 0.52], () => { woodDesk(g); g.save(); g.translate(740, 560); g.rotate(-0.07); box(g, -330, -440, 660, 880, '#f4ead2', 14, 9); text(g, 'APPLICATION', 0, -350, { size: 78, color: '#3a48a8' }); text(g, 'Art School', 0, -275, { size: 48, color: '#8a7a6a' });
       for (let i = 0; i < 6; i++) seg(g, [[-250, -180 + i * 80], [i % 3 === 2 ? 60 : 250, -180 + i * 80]], 8, '#c8b898'); text(g, 'name:', -250, 320, { size: 46, color: '#8a7a6a', align: 'left' }); seg(g, [[-110, 340], [250, 340]], 6, INK);
@@ -108,14 +109,14 @@ reg('l', { draw(g, t, info) { cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.18, 0.55, 
 
 // m: your chest feels a little uncomfortable
 reg('m', { draw(g, t, info) { const tc = at(info, 'chest', 0.15);
-  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.1, 0.5, 0.56], () => { flat(g, ['#ffe4d8', '#ffbcae', '#e88a9a']);
+  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.1, 0.5, 0.56], () => { deep(g, t, 'crimson');
     bigToonFace(g, 960, 440, 270, { cast: HERO, expr: t < tc + 0.5 ? 'neutral' : 'worried', t, look: [0, 0.5] });
     if (t > tc) { const beat = Math.pow(Math.abs(Math.sin((t - tc) * 4.5)), 6); for (let i = 0; i < 3; i++) { const p = ((t - tc) * 0.9 + i / 3) % 1; g.strokeStyle = alpha('#e8302a', 0.85 * (1 - p)); g.lineWidth = 12; g.beginPath(); g.arc(960, 930, 60 + p * 230, 0, 7); g.stroke(); }
       g.save(); g.translate(960, 930); g.scale(1 + 0.2 * beat, 1 + 0.2 * beat); g.beginPath(); g.moveTo(0, 55); g.bezierCurveTo(-110, -15, -70, -100, 0, -45); g.bezierCurveTo(70, -100, 110, -15, 0, 55); g.fillStyle = '#e8302a'; g.fill(); g.lineWidth = 9; g.strokeStyle = INK; g.stroke(); g.restore(); } }); } });
 
 // n: you put the sketchbook down and check your messages
 reg('n', { draw(g, t, info) { const td = at(info, 'down', 1.05), tc = at(info, 'check', 1.35), k = ease.inOut(prog(t, 0.2, td + 0.25));
-  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.08, 0.55, 0.5], () => { flat(g, ['#e4f8e0', '#b4e8cc', '#78c8bc']); box(g, -100, 880, 1100, 260, '#c4845a', 30, 9); D.mug(g, 215, 880, 1.1, { t }); pencil(g, [660, 930], [900, 900], 30);
+  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.08, 0.55, 0.5], () => { deep(g, t, 'teal'); box(g, -100, 880, 1100, 260, '#c4845a', 30, 9); D.mug(g, 215, 880, 1.1, { t }); pencil(g, [660, 930], [900, 900], 30);
     sketchbook(g, 460, lerp(480, 830, k), lerp(1.7, 1.2, k), lerp(-0.2, 0.05, k));
     const kp = ease.outBack(prog(t, tc - 0.2, tc + 0.25)); if (kp > 0) { g.save(); g.translate(1360, lerp(1500, 560, kp)); box(g, -300, -460, 600, 940, '#1e1c26', 70, 10); box(g, -272, -430, 544, 880, '#ffffff', 48, 0); text(g, 'Messages', 0, -360, { size: 62, color: INK });
       ['haha', 'did you see this??', 'one sec', 'LOL', 'you up?'].forEach((m, i) => { const s0 = tc + i * 0.2; if (t < s0) return; const left = i % 2 === 0, w = 130 + m.length * 18, y = -250 + i * 130, q = ease.outBack(prog(t, s0, s0 + 0.2)); g.save(); g.translate(left ? -240 + w / 2 : 240 - w / 2, y); g.scale(q, q); box(g, -w / 2, -45, w, 90, left ? '#e8e8f4' : '#4a8af0', 42, 5); text(g, m, 0, 2, { size: 40, color: left ? INK : '#ffffff' }); g.restore(); }); g.restore(); } }); } });
@@ -128,7 +129,7 @@ reg('o', { draw(g, t, info) { const ts = at(info, 'suddenly', 0.2), tr = at(info
 
 // p: every time you avoid something uncomfortable, you feed it
 reg('p', { draw(g, t, info) { const te = at(info, 'avoid', 0.55), tf = at(info, 'feed', 2.25), grow = 2.0 + 0.5 * ease.outBack(prog(t, te + 0.5, te + 0.8)) + 0.8 * ease.outBack(prog(t, tf, tf + 0.35));
-  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.06, 0.55, 0.52], () => { flat(g, ['#fff6cc', '#ffd890', '#ffa878']); floorAt(g, 950, '#d4956a');
+  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.06, 0.55, 0.52], () => { sky(g, t, 'sunset'); floorAt(g, 950, '#7a3858');
     creature(g, 1330, 970, grow, t, { glow: false, mood: 'hungry', look: [-1, -0.3], squash: squash(t, tf) });
     drawToon(g, { x: 320, y: 1000, s: 2.7, cast: HERO, action: 'idle', t, facing: 1, yaw: 0.6, expr: t < tf ? 'nervous' : 'shocked', look: [0.9, 0] });
     // the things you escape into, flying into its mouth
@@ -137,7 +138,7 @@ reg('p', { draw(g, t, info) { const te = at(info, 'avoid', 0.55), tf = at(info, 
 
 // q: but there's something you still don't understand
 reg('q', { draw(g, t, info) { const tu = at(info, 'understand', 1.35);
-  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.12, 0.46, 0.48], () => { flat(g, ['#e8dcff', '#c0b0f4', '#8a80d8']); bigToonFace(g, 720, 590, 300, { cast: HERO, expr: t < tu ? 'thinking' : 'confused', t, look: [0.6, -0.5] });
+  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.12, 0.46, 0.48], () => { deep(g, t, 'indigo'); bigToonFace(g, 720, 590, 300, { cast: HERO, expr: t < tu ? 'thinking' : 'confused', t, look: [0.6, -0.5] });
     for (const [i, x, y, s] of [[0, 1330, 330, 330], [1, 1620, 590, 190], [2, 1220, 700, 140]]) { const k = ease.outBack(prog(t, 0.35 + i * 0.4, 0.65 + i * 0.4)); if (k > 0) text(g, '?', x, y + Math.sin(t * 3 + i) * 14, { size: s * k, color: '#ffffff', stroke: 18, strokeColor: INK }); } }); } });
 
 // r: what exactly are you feeding?

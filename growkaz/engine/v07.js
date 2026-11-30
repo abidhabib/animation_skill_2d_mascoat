@@ -39,10 +39,10 @@ export function knifeVideo(g, w, h, t, clean) {
 
 // ---------- one bedroom, four times of day ----------
 export const TIME = {
-  day: { wall: ['#fff6df', '#fbe3bc', '#f0c69c'], floor: '#cc9c6c', sky: '#8fd4f8', sun: [1060, 230, '#ffe27a'], rug: '#e8845a', quilt: '#e8704a', quilt2: '#f4a070' },
-  evening: { wall: ['#bfaaea', '#e2c6ea', '#f6c4bc'], floor: '#a87a70', sky: '#8a78cc', sun: [830, 390, '#ffb870'], rug: '#7a62b8', quilt: '#6a62c0', quilt2: '#9a92e0' },
-  morning: { wall: ['#bfe6f6', '#d4f2e4', '#f4f4cc'], floor: '#d4a674', sky: '#bfeaff', sun: [860, 340, '#fff0a0'], rug: '#f0b84a', quilt: '#3fa6a0', quilt2: '#7ad0c8' },
-  night: { wall: ['#34548e', '#4a78a8', '#6ea4b4'], floor: '#80605a', sky: '#14205a', sun: null, rug: '#c0705a', quilt: '#5a70d0', quilt2: '#8a9cf0' },
+  day: { wall: ['#ffe08a', '#ffbc5c', '#ee8a54'], floor: '#a8603c', sky: '#2390ea', sun: [1060, 230, '#ffe27a'], rug: '#2f8f9c', quilt: '#e8503c', quilt2: '#ff8a64' },
+  evening: { wall: ['#3a2478', '#8c3690', '#f0705c'], floor: '#5c2c4c', sky: '#ff8c34', sun: [830, 390, '#ffe070'], rug: '#c84870', quilt: '#4a48b0', quilt2: '#7a74e0' },
+  morning: { wall: ['#1f9cc4', '#5accb8', '#ffd874'], floor: '#a8643c', sky: '#ff9e72', sun: [860, 340, '#fff0a0'], rug: '#f09a30', quilt: '#d8487c', quilt2: '#ff80a8' },
+  night: { wall: ['#0e1450', '#1e3084', '#2f6098'], floor: '#40285a', sky: '#050c30', sun: null, rug: '#b04a6a', quilt: '#4a60d0', quilt2: '#7a90f0' },
 };
 export function room(g, t, o = {}) {
   const P = TIME[o.time || 'night']; flat(g, P.wall); floorAt(g, 870, P.floor); for (let i = 0; i < 6; i++) seg(g, [[-200 + i * 420, 870], [-380 + i * 480, 1100]], 4, 'rgba(60,30,20,.3)');

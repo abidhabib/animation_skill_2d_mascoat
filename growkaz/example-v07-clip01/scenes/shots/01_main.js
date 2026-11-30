@@ -7,6 +7,7 @@ import { handPhone } from '/engine/storyfx.js';
 import { D } from '/engine/props2d.js';
 import { POP } from '/engine/popups.js';
 import { creature } from '/engine/creature.js';
+import { sky, deep } from '/engine/skies.js';
 
 const INK = '#1d1418', W = () => E.W, H = () => E.H;
 const box = (g, x, y, w, h, fill, r = 14, lw = 6) => { rr(g, x, y, w, h, r); g.fillStyle = fill; g.fill(); if (lw) { g.strokeStyle = INK; g.lineWidth = lw; g.stroke(); } };
@@ -43,10 +44,10 @@ function knifeVideo(g, w, h, t, clean) {
 
 // ---------- one bedroom, four times of day ----------
 const TIME = {
-  day: { wall: ['#fff6df', '#fbe3bc', '#f0c69c'], floor: '#cc9c6c', sky: '#8fd4f8', sun: [1060, 230, '#ffe27a'], rug: '#e8845a', quilt: '#e8704a', quilt2: '#f4a070' },
-  evening: { wall: ['#bfaaea', '#e2c6ea', '#f6c4bc'], floor: '#a87a70', sky: '#8a78cc', sun: [830, 390, '#ffb870'], rug: '#7a62b8', quilt: '#6a62c0', quilt2: '#9a92e0' },
-  morning: { wall: ['#bfe6f6', '#d4f2e4', '#f4f4cc'], floor: '#d4a674', sky: '#bfeaff', sun: [860, 340, '#fff0a0'], rug: '#f0b84a', quilt: '#3fa6a0', quilt2: '#7ad0c8' },
-  night: { wall: ['#34548e', '#4a78a8', '#6ea4b4'], floor: '#80605a', sky: '#14205a', sun: null, rug: '#c0705a', quilt: '#5a70d0', quilt2: '#8a9cf0' },
+  day: { wall: ['#ffe08a', '#ffbc5c', '#ee8a54'], floor: '#a8603c', sky: '#2390ea', sun: [1060, 230, '#ffe27a'], rug: '#2f8f9c', quilt: '#e8503c', quilt2: '#ff8a64' },
+  evening: { wall: ['#3a2478', '#8c3690', '#f0705c'], floor: '#5c2c4c', sky: '#ff8c34', sun: [830, 390, '#ffe070'], rug: '#c84870', quilt: '#4a48b0', quilt2: '#7a74e0' },
+  morning: { wall: ['#1f9cc4', '#5accb8', '#ffd874'], floor: '#a8643c', sky: '#ff9e72', sun: [860, 340, '#fff0a0'], rug: '#f09a30', quilt: '#d8487c', quilt2: '#ff80a8' },
+  night: { wall: ['#0e1450', '#1e3084', '#2f6098'], floor: '#40285a', sky: '#050c30', sun: null, rug: '#b04a6a', quilt: '#4a60d0', quilt2: '#7a90f0' },
 };
 function room(g, t, o = {}) {
   const P = TIME[o.time || 'night']; flat(g, P.wall); floorAt(g, 870, P.floor); for (let i = 0; i < 6; i++) seg(g, [[-200 + i * 420, 870], [-380 + i * 480, 1100]], 4, 'rgba(60,30,20,.3)');
@@ -86,14 +87,14 @@ function thumbSwipe(g, x, y, t, s0) { const p = prog(t, s0 - 0.12, s0 + 0.28); i
 
 // ---------- shots ----------
 // a: the phone screen macro: a stranger cleans a rusty knife, 11:47
-reg('a', { draw(g, t, info) { flat(g, ['#4c6ea8', '#35507a', '#22345a']);
+reg('a', { draw(g, t, info) { deep(g, t, 'navy');
   cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.09, 0.48, 0.5], () => { box(g, 120, 50, 1680, 980, '#1e1c26', 90, 10); g.save(); rr(g, 150, 80, 1620, 920, 66); g.clip(); g.translate(960, 560); knifeVideo(g, 1720, 1000, t, 0.06 + 0.6 * prog(t, 0, info.dur)); g.restore();
     const k = ease.outBack(prog(t, 0.05, 0.4)); box(g, 760, 105, 400 * k, 130, '#ffffff', 40, 7); if (k > 0.8) text(g, '11:47 PM', 960, 173, { size: 78, color: INK });
     box(g, 240, 935, 1440, 18, '#ffffff', 9, 4); box(g, 240, 935, 1440 * (0.3 + 0.15 * t / info.dur), 18, '#ff4a30', 9, 0);
     circle(g, 330, 160, 44, '#ff8a5a'); text(g, '@knife.rescue', 400, 160, { size: 48, color: '#ffffff', align: 'left', stroke: 10, strokeColor: INK }); }); } });
 
 // b: you don't even own one: your own kitchen drawer, no knife
-reg('b', { draw(g, t, info) { flat(g, ['#c6f2e8', '#9fded0', '#74c2c4']);
+reg('b', { draw(g, t, info) { deep(g, t, 'teal');
   cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.08, 0.55, 0.52], () => { for (let i = 0; i < 12; i++) for (let j = 0; j < 4; j++) box(g, i * 180 - 100, j * 150 - 20, 172, 142, 'rgba(255,255,255,.2)', 10, 0);
     floorAt(g, 940, '#cc9c6c'); box(g, 760, 380, 1050, 580, '#c4845a', 26, 9); box(g, 820, 450, 930, 420, '#f6dcb4', 18, 8); box(g, 790, 880, 990, 70, '#a86c48', 20, 8); box(g, 1190, 898, 190, 30, '#e8e4ee', 14, 5);
     for (const x of [1040, 1270, 1510]) seg(g, [[x, 460], [x, 860]], 10, '#a86c48');
@@ -134,7 +135,7 @@ function tomorrow(g, x, y, s, t, o = {}) { g.save(); g.translate(x, y + Math.sin
   if (o.face !== false) { for (const d of [-1, 1]) { circle(g, d * 70, -45, 36, '#eef4ff'); circle(g, d * 70 - 12, -43, 17, INK); seg(g, [[d * 105, -108], [d * 40, -94 - d * 10]], 11, INK); } seg(g, [[-60, 40], [-20, 25], [30, 32], [62, 15]], 11, INK); poly(g, [[-18, 80], [18, 80], [34, 160], [0, 188], [-34, 160]], '#2f5aa8', 6); }
   g.restore(); }
 reg('e', { draw(g, t, info) { const tw = at(info, 'tomorrow', 1.25);
-  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.08, 0.5, 0.52], () => { flat(g, ['#fbfdff', '#e4eefa', '#c4d6f0']); floorAt(g, 920, '#8aa0b8');
+  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.08, 0.5, 0.52], () => { sky(g, t, 'day'); floorAt(g, 920, '#2c4c78');
     box(g, 120, 100, 620, 460, '#9fd8fa', 16, 10); for (let i = 0; i < 7; i++) box(g, 140 + i * 84, 520 - 90 - (i * 67) % 180, 74, 130 + (i * 67) % 180, '#6a9ac8', 6, 4); seg(g, [[430, 100], [430, 560]], 12, '#ffffff');
     box(g, 900, 130, 460, 270, '#ffffff', 14, 9); text(g, 'START DATE', 1130, 200, { size: 58, color: '#2f5aa8' }); text(g, 'today', 1130, 285, { size: 62, color: INK }); const x = prog(t, 0.25, 0.55); if (x > 0) seg(g, [[1050, 288], [1050 + 160 * x, 282]], 12, '#e8432e'); if (t > tw) text(g, 'tomorrow', 1130, 350, { size: 62, color: '#e8432e' });
     D.plant(g, 1780, 920, 1.5, { kind: 'tall', t }); chair(g, 470, 1000, 1.1);
@@ -152,7 +153,7 @@ reg('f', { draw(g, t, info) { const te = at(info, 'wake', 0.95);
 
 // g: tomorrow you'll finally get serious: clean desk, checklist ticking
 reg('g', { draw(g, t, info) { const ts = at(info, 'serious', 1.6);
-  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.1, 0.55, 0.5], () => { flat(g, ['#ffe88e', '#ffd46a', '#ffb45e']); for (let i = 0; i < 14; i++) box(g, i * 160 - 80, -60, 70, 1000, 'rgba(255,255,255,.16)', 0, 0); floorAt(g, 930, '#c4845a');
+  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.1, 0.55, 0.5], () => { deep(g, t, 'amber'); for (let i = 0; i < 14; i++) box(g, i * 160 - 80, -60, 70, 1000, 'rgba(255,255,255,.16)', 0, 0); floorAt(g, 930, '#c4845a');
     box(g, 960, 120, 720, 740, '#fffdf6', 24, 9); box(g, 1170, 80, 300, 80, '#8aa0b8', 18); text(g, 'THE NEW ME', 1320, 240, { size: 78, color: INK });
     ['wake at 5', 'no phone', 'draw all day', 'no excuses'].forEach((s, i) => { const y = 380 + i * 125; box(g, 1040, y - 40, 80, 80, '#ffffff', 14); text(g, s, 1160, y, { size: 66, color: '#2f3a6a', align: 'left' }); const k = prog(t, 0.35 + i * 0.3, 0.55 + i * 0.3); if (k > 0) seg(g, k < 0.5 ? [[1056, y], [1056 + 26 * k * 2, y + 24 * k * 2]] : [[1056, y], [1082, y + 24], [1082 + 54 * (k - 0.5) * 2, y + 24 - 68 * (k - 0.5) * 2]], 15, '#2f9a62'); });
     drawToon(g, { x: 480, y: 1010, s: 3.1, cast: HERO, actions: [[0, 'idle'], [ts, 'handsHips']], t, facing: 1, yaw: 0.45, expr: t < ts ? 'focused' : 'determined', look: [0.3, 0] }); });
@@ -160,7 +161,7 @@ reg('g', { draw(g, t, info) { const ts = at(info, 'serious', 1.6);
 
 // h: the person you've been promising to become: an art show of future you; six months fly off
 reg('h', { draw(g, t, info) { const tp = at(info, 'person', 1.35), t6 = at(info, 'six', 3.6);
-  cam(g, t, info.dur, [1.0, 0.45, 0.5], [1.06, 0.5, 0.48], () => { flat(g, ['#fffdf8', '#f6efe8', '#e2d8e8']); floorAt(g, 920, '#d4a674'); for (let i = 0; i < 14; i++) seg(g, [[i * 190 - 200, 920], [i * 220 - 400, 1100]], 4, 'rgba(120,70,30,.35)');
+  cam(g, t, info.dur, [1.0, 0.45, 0.5], [1.06, 0.5, 0.48], () => { deep(g, t, 'plum'); floorAt(g, 920, '#7a3c50'); for (let i = 0; i < 14; i++) seg(g, [[i * 190 - 200, 920], [i * 220 - 400, 1100]], 4, 'rgba(120,70,30,.35)');
     box(g, 700, 70, 1180, 70, '#e8643c', 16); text(g, 'FUTURE YOU: SOLO SHOW', 1290, 107, { size: 52, color: '#ffffff' });
     const frame = (x, y, w, h, bg, k, art) => { if (k <= 0) return; g.save(); g.translate(x, y); g.scale(k, k); box(g, -w / 2 - 22, -h / 2 - 22, w + 44, h + 44, '#e8b83c', 12, 8); box(g, -w / 2, -h / 2, w, h, bg, 6, 6); art(); g.restore(); };
     frame(850, 330, 210, 250, '#8fd4f8', ease.outBack(prog(t, 0.1, 0.4)), () => { circle(g, 35, -55, 30, '#ffe27a'); poly(g, [[-95, 110], [-20, -10], [50, 110]], '#2f9a80', 5); });
