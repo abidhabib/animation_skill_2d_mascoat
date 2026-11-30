@@ -424,7 +424,7 @@
   function head(g,x,y,p,e,options) {
     const yaw=Math.abs(p.yaw),back=Math.cos(yaw)<-.25,profile=Math.abs(Math.sin(yaw));
     const shift=Math.sin(yaw)*12;
-    g.save();g.translate(x,y);g.rotate(p.headTilt+p.headNod);
+    g.save();g.translate(x,y);if(look.squash)g.scale(1,1/look.squash);g.rotate(p.headTilt+p.headNod);   // kit: look.squash keeps the head round on a shorter body
     g.scale(1.68*(1-profile*.23)*(look.faceWidth||1),1.60*(look.faceHeight||1));
     if(look.head){look.head(g,{e,shift,back,inProfile:profile>.91&&!back,options,skin:COLORS.skin,open:PHONEMES[options.phoneme]?.open??Math.max(e.open,clamp(options.talk||0)*.48)});g.restore();return;}   // kit hook: whole custom head (engine/newheads.js)
     ellipse(g,0,-9,52,55,COLORS.hair);
@@ -509,7 +509,7 @@
     let e=typeof options.emotion==='object'?{...baseEmotion,...options.emotion}:emotion(options.emotion||'neutral');
     if(options.transition)e=blendEmotion(options.transition.from,options.transition.to,options.transition.progress);
     if(options.look)e={...e,lookX:options.look[0],lookY:options.look[1]};
-    g.save();g.translate(options.x||0,options.y||0);g.scale((options.scale||1)*(options.facing||1)*(p.yaw<0?-1:1)*(look.build||1)*(look.height||1),(options.scale||1)*(look.height||1));
+    g.save();g.translate(options.x||0,options.y||0);g.scale((options.scale||1)*(options.facing||1)*(p.yaw<0?-1:1)*(look.build||1)*(look.height||1),(options.scale||1)*(look.height||1)*(look.squash||1));   // kit: look.squash = shorter torso + legs, same head
     if(options.shadow!==false)ellipse(g,0,3,91,12,'rgba(35,43,43,.14)');
     trouser(g,sk.legL,COLORS.pantsShadow);shoe(g,sk.legL.c,Math.abs(Math.sin(p.yaw))>.45?1:-1);
     trouser(g,sk.legR,COLORS.pants);shoe(g,sk.legR.c,1);

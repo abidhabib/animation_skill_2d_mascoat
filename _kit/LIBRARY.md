@@ -24,3 +24,4 @@ All heads now share the new round toon style (`growkaz/engine/heroheads.js`, `to
 Early-20s hero, no facial hair: round face, big glossy eyes, tiny nose, spiky swept fringe with crown tufts, coral bomber over a white tee, blue jeans. Sheet: `docs/HERO_V2.png`.
 - `['lead_v2','fresh']` (SVG kit `who:'lead_v2', outfit:'fresh'`; engine `HERO_V2`). Mooch 2.0 is kept as `['lead_mooch2','thinkle']`.
 - All heads now draw the eyebrows on top of the hair, so fringes never hide the acting.
+- Proportions (2026-11-30, user: "reduce characters height"): `look.squash` (rig.js hook) shortens torso + legs and keeps the head round and the same size. All `_v2` people, `lead_v2` and `lead_mooch2` use `squash: 0.78`. Numbers placed "on the head" with the old fixed offsets (ground - 300*s) sit a little high on these shorter people: use about ground - 250*s.

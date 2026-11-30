@@ -32,8 +32,8 @@ for (const [k, face] of Object.entries(COOL_FACES)) Cast.people['om_' + k] = ['O
 // REVAMPED Thinkle hero (2026-11-30): MOOCH 2.0 head + signature outfit (teal bomber over a mustard tee). cast.c19 = ['lead_v2', 'thinkle']
 Cast.outfits.thinkle = ['Teal bomber', 'jacket', '#2f8f8a', '#33384a', '#f2b33a'];
 Cast.outfits.fresh = ['Coral bomber', 'jacket', '#e2583e', '#3c5a88', '#f6f1e6'];   // young hero: coral bomber, white tee, blue jeans
-Cast.people.lead_v2 = ['Main character v3 (young)', 'fresh', { head: HERO_HEADS.young, skin: '#f7d2b4', shade: '#d9a585', hair: '#2a1d22', height: 0.97, build: 0.94 }];
-Cast.people.lead_mooch2 = ['Main character, Mooch 2.0', 'thinkle', { head: HERO_HEADS.mooch2, height: 1, build: 1.02 }];
+Cast.people.lead_v2 = ['Main character v3 (young)', 'fresh', { head: HERO_HEADS.young, skin: '#f7d2b4', shade: '#d9a585', hair: '#2a1d22', height: 0.97, build: 0.94, squash: 0.78 }];
+Cast.people.lead_mooch2 = ['Main character, Mooch 2.0', 'thinkle', { head: HERO_HEADS.mooch2, height: 1, build: 1.02, squash: 0.78 }];
 
 // UPGRADED cast (2026-11-30): every person also exists as '<id>_v2' with the new round toon head (same skin, hair colour, build, outfit).
 const V2 = { niko: { hair: 'fade', stubble: true }, ines: { hair: 'bob', lashes: true, freckles: true }, tess: { hair: 'bun', lashes: true, glasses: true },
@@ -41,7 +41,7 @@ const V2 = { niko: { hair: 'fade', stubble: true }, ines: { hair: 'bob', lashes:
   june: { hair: 'bun', lashes: true, aged: true }, ivo: { hair: 'wave', moustache: 'plain', stubble: true }, alma: { hair: 'bob', glasses: true, aged: true, lashes: true },
   mom: { hair: 'bob', lashes: true }, sam: { hair: 'curls' }, dad: { hair: 'crop', glasses: true, aged: true, moustache: 'plain' },
   youngdad: { hair: 'crop', glasses: true, moustache: 'plain' }, mia: { hair: 'bun', lashes: true, freckles: true }, kid: { hair: 'mop', cowlick: true, freckles: true } };
-for (const [id, o] of Object.entries(V2)) { const [name, outfit, f] = Cast.people[id]; Cast.people[id + '_v2'] = [name + ' (v2)', outfit, { ...f, head: toonHead({ ...o, hairCol: f.hair }) }]; }
+for (const [id, o] of Object.entries(V2)) { const [name, outfit, f] = Cast.people[id]; Cast.people[id + '_v2'] = [name + ' (v2)', outfit, { ...f, squash: 0.78, head: toonHead({ ...o, hairCol: f.hair }) }]; }
 
 for (const [k, head] of Object.entries(NEW_HEADS)) Cast.people['om_' + k] = ['Ordinary Mind, ' + k, 'rebel', { head }];
 
@@ -112,7 +112,7 @@ export function face19(g, cx, cy, r, o = {}) {
   const pose = rig.motion('idle', 0, { yaw: o.yaw ?? 0.12 });
   g.save(); g.translate(cx, cy); if (o.tilt) g.rotate(o.tilt);
   if (o.clip) { g.beginPath(); g.rect(-r * 3, -r * 3, r * 6, r * 4.9); g.clip(); }     // o.clip: head and shoulders only (small portraits)
-  const opts = { x: 0, y: (HEAD_Y - 6) * s * h, scale: s, pose, time: o.t ?? 0, emotion: emotionName(o.expr || 'neutral'), talk: o.talk, phoneme: o.phoneme, shadow: false };
+  const opts = { x: 0, y: (HEAD_Y - 6) * s * h * (rig.look.squash || 1), scale: s, pose, time: o.t ?? 0, emotion: emotionName(o.expr || 'neutral'), talk: o.talk, phoneme: o.phoneme, shadow: false };
   if (o.look) opts.look = o.look;
   if (o.blink !== undefined) { opts.blink = !!o.blink; opts.autoBlink = false; }
   rig.draw(g, opts); g.restore();

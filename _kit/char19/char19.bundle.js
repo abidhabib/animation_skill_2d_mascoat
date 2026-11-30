@@ -837,6 +837,7 @@
             const shift = Math.sin(yaw) * 12;
             g.save();
             g.translate(x, y);
+            if (look.squash) g.scale(1, 1 / look.squash);
             g.rotate(p.headTilt + p.headNod);
             g.scale(1.68 * (1 - profile * 0.23) * (look.faceWidth || 1), 1.6 * (look.faceHeight || 1));
             if (look.head) {
@@ -969,7 +970,7 @@
             if (options.look) e = { ...e, lookX: options.look[0], lookY: options.look[1] };
             g.save();
             g.translate(options.x || 0, options.y || 0);
-            g.scale((options.scale || 1) * (options.facing || 1) * (p.yaw < 0 ? -1 : 1) * (look.build || 1) * (look.height || 1), (options.scale || 1) * (look.height || 1));
+            g.scale((options.scale || 1) * (options.facing || 1) * (p.yaw < 0 ? -1 : 1) * (look.build || 1) * (look.height || 1), (options.scale || 1) * (look.height || 1) * (look.squash || 1));
             if (options.shadow !== false) ellipse(g, 0, 3, 91, 12, "rgba(35,43,43,.14)");
             trouser(g, sk.legL, COLORS.pantsShadow);
             shoe(g, sk.legL.c, Math.abs(Math.sin(p.yaw)) > 0.45 ? 1 : -1);
@@ -2119,8 +2120,8 @@
   for (const [k, face] of Object.entries(COOL_FACES)) Cast.people["om_" + k] = ["Ordinary Mind, " + k, "rebel", { face }];
   Cast.outfits.thinkle = ["Teal bomber", "jacket", "#2f8f8a", "#33384a", "#f2b33a"];
   Cast.outfits.fresh = ["Coral bomber", "jacket", "#e2583e", "#3c5a88", "#f6f1e6"];
-  Cast.people.lead_v2 = ["Main character v3 (young)", "fresh", { head: HERO_HEADS.young, skin: "#f7d2b4", shade: "#d9a585", hair: "#2a1d22", height: 0.97, build: 0.94 }];
-  Cast.people.lead_mooch2 = ["Main character, Mooch 2.0", "thinkle", { head: HERO_HEADS.mooch2, height: 1, build: 1.02 }];
+  Cast.people.lead_v2 = ["Main character v3 (young)", "fresh", { head: HERO_HEADS.young, skin: "#f7d2b4", shade: "#d9a585", hair: "#2a1d22", height: 0.97, build: 0.94, squash: 0.78 }];
+  Cast.people.lead_mooch2 = ["Main character, Mooch 2.0", "thinkle", { head: HERO_HEADS.mooch2, height: 1, build: 1.02, squash: 0.78 }];
   var V2 = {
     niko: { hair: "fade", stubble: true },
     ines: { hair: "bob", lashes: true, freckles: true },
@@ -2140,7 +2141,7 @@
   };
   for (const [id, o] of Object.entries(V2)) {
     const [name, outfit, f] = Cast.people[id];
-    Cast.people[id + "_v2"] = [name + " (v2)", outfit, { ...f, head: toonHead({ ...o, hairCol: f.hair }) }];
+    Cast.people[id + "_v2"] = [name + " (v2)", outfit, { ...f, squash: 0.78, head: toonHead({ ...o, hairCol: f.hair }) }];
   }
   for (const [k, head] of Object.entries(NEW_HEADS)) Cast.people["om_" + k] = ["Ordinary Mind, " + k, "rebel", { head }];
   var ACTIONS = [...R.POSE_NAMES, "conceal"];
@@ -2273,7 +2274,7 @@
       g.rect(-r * 3, -r * 3, r * 6, r * 4.9);
       g.clip();
     }
-    const opts = { x: 0, y: (HEAD_Y - 6) * s * h, scale: s, pose, time: o.t ?? 0, emotion: emotionName(o.expr || "neutral"), talk: o.talk, phoneme: o.phoneme, shadow: false };
+    const opts = { x: 0, y: (HEAD_Y - 6) * s * h * (rig.look.squash || 1), scale: s, pose, time: o.t ?? 0, emotion: emotionName(o.expr || "neutral"), talk: o.talk, phoneme: o.phoneme, shadow: false };
     if (o.look) opts.look = o.look;
     if (o.blink !== void 0) {
       opts.blink = !!o.blink;
