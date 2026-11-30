@@ -30,11 +30,12 @@ reg('thumbI', { draw(g) { g.fillStyle = '#00c8e8'; g.fillRect(0, 0, E.W, E.H); r
   words(g, 'DAY 13', 410, 930, 225, '#ffe21e', -0.06); vignette(g, 0.3); } });
 
 // J: buried face, one eye left
-const buried = (label) => ({ draw(g) { const gr = g.createLinearGradient(0, 0, E.W, E.H); gr.addColorStop(0, '#ff2a8a'); gr.addColorStop(1, '#7a12c8'); g.fillStyle = gr; g.fillRect(0, 0, E.W, E.H); rays(g, 1180, 500, 0.14, 24);
+const buried = (label, top = false) => ({ draw(g) { const gr = g.createLinearGradient(0, 0, E.W, E.H); gr.addColorStop(0, '#ff2a8a'); gr.addColorStop(1, '#7a12c8'); g.fillStyle = gr; g.fillRect(0, 0, E.W, E.H); rays(g, 1180, 500, 0.14, 24);
   bigToonFace(g, 960, 650, 620, { cast: HERO, expr: 'worried', t: 0.5, look: [0, 0] });
   eye(g, 1230, 560, 215, 235, -12, 14);
-  const notes = [[700, 545, 400, -0.2], [900, 190, 320, 0.12], [520, 260, 250, -0.35], [1370, 215, 270, 0.28], [290, 640, 270, 0.35], [1650, 740, 260, -0.3], ...(label ? [] : [[330, 950, 300, -0.12]]), [1620, 250, 190, -0.2]];
+  const notes = [[700, 545, 400, -0.2], [900, 190, 320, 0.12], ...(top ? [] : [[520, 260, 250, -0.35]]), [1370, 215, 270, 0.28], [290, 640, 270, 0.35], [1650, 740, 260, -0.3], ...(label && !top ? [] : [[330, 950, 300, -0.12]]), [1620, 250, 190, -0.2]];
   notes.forEach(([x, y, w, a], i) => { if (i === 0) angry(g, x, y, w, a); else sheet(g, x, y, w, a, { lines: true }); });
-  drop(g, 1560, 480, 1.7, 0.35); vignette(g, 0.3); if (label) words(g, label, 420, 925, 220, '#ffffff', -0.07); } });
+  drop(g, 1560, 480, 1.7, 0.35); vignette(g, 0.3); if (label) words(g, label, top ? 390 : 430, top ? 160 : 925, top ? 200 : 220, '#ffffff', -0.07); } });
 reg('thumbJ', buried(''));
 reg('thumbJ2', buried('DAY 13'));
+reg('thumbJ3', buried('DAY 13', true));
