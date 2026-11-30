@@ -1,0 +1,29 @@
+<!doctype html>
+<html><head><meta charset="UTF-8"/>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="assets/char19.bundle.js"></script>
+<script src="assets/toon.js"></script>
+<style>*{margin:0;padding:0}html,body{width:1920px;height:1080px;overflow:hidden;background:#000}#root{position:relative;width:100%;height:100%}</style>
+</head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="6" data-width="1920" data-height="1080">
+<svg viewBox="0 0 1920 1080" width="1920" height="1080"><g id="cam">
+  <rect x="-400" y="-400" width="2720" height="1880" fill="#f3c96a"/>
+  <g fill="#eab955" id="stripes"></g>
+  <rect x="-400" y="820" width="2720" height="700" fill="#c9824a"/>
+  <rect x="-400" y="812" width="2720" height="16" fill="#2b2622"/>
+  <g transform="translate(1330,230)"><rect width="420" height="330" fill="#8fd3f0" stroke="#2b2622" stroke-width="8"/><path d="M210,0V330M0,165H420" stroke="#fff" stroke-width="12"/></g>
+  <g id="chars"></g>
+</g></svg>
+</div>
+<script>
+(function(){
+  let st=''; for(let x=-400;x<2320;x+=120) st+=`<rect x="${x}" y="-400" width="60" height="1220"/>`;
+  document.getElementById('stripes').innerHTML=st;
+  document.getElementById('chars').innerHTML = T.c19({id:'hero',x:760,y:900,s:2.2}) + T.c19({id:'mom',x:1240,y:900,s:2.0});
+  const tl=gsap.timeline({paused:true});
+  T.cam(tl,'#cam',{fx:960,fy:600,k:1}).to(0,6,{fx:860,fy:520,k:1.25},'sine.inOut');
+  T.c19Play(tl,'hero',{who:'lead_mooch',dur:6,act:[[0,'idle'],[0.6,'wave'],[2.2,'explain'],[4.2,'recoil']],expr:[[0,'happy'],[2.2,'teasing'],[4.2,'mockShock']],talk:[[2.3,4.0]]});
+  T.c19Play(tl,'mom',{who:'mom',outfit:'cardigan',facing:-1,dur:6,act:[[0,'idle'],[2.4,'crossArms'],[4.3,'facepalm']],expr:[[0,'friendly'],[2.4,'skeptical'],[4.3,'annoyed']]});
+  window.__timelines={main:tl};
+})();
+</script></body></html>

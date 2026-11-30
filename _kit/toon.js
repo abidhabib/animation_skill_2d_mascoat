@@ -583,5 +583,33 @@
     if (has('rings')) tl.fromTo(`#${id}-fx-rings`, { scale: 0.92, transformOrigin: '50% 50%' }, { scale: 1.1, duration: 0.18, yoyo: true, repeat: rep(0.18) }, t);
   }
 
-  window.T = { turn, EXPR, expr, secondary, lips, SLOW, d, cam, INK, SW, rng, S, char, armTo, armSet, mood, brows, blink, look, talk, idle, walk, map, pt, slug, flagSG, flagCN, flagUS, calendar, nameplate, stamp, bubble, badge, chip };
+  // ---- Character 19 cast (GrowKaz rig, 46 emotions, 43 actions) inside our SVG scenes. Needs assets/char19.bundle.js.
+  // Markup: T.c19({ id, x, y, s }) -> a canvas layer whose GROUND point is (x, y); a standing figure is ~270*s tall.
+  //   Put it inside the camera group like any T.char string, so it zooms and pans with the scene.
+  // Acting: T.c19Play(tl, id, { who:'lead_mooch', outfit:'original', facing:1, t0:0, dur,
+  //   act:[[0,'idle'],[1.2,'wave'],[2.6,'explain']],  expr:[[0,'happy'],[2,'mockShock']],  talk:[[0.4,1.8],[2.2,3]], look:[x,y] })
+  //   act/expr times are seconds from t0. who = any C19.PEOPLE id (lead_mooch hero, om_strategist, mom, dad, sam, mia, kid, tess...).
+  function c19({ id, x, y, s = 1 }) {
+    const W = 520 * s, H = 470 * s;
+    return `<foreignObject id="${id}" x="${x - W / 2}" y="${y - H + 40 * s}" width="${W}" height="${H}" style="overflow:visible">` +
+      `<canvas id="${id}-cv" xmlns="http://www.w3.org/1999/xhtml" width="${Math.round(W * 2)}" height="${Math.round(H * 2)}" style="width:${W}px;height:${H}px;display:block"></canvas></foreignObject>`;
+  }
+  function c19Play(tl, id, o) {
+    const C = window.C19; if (!C) throw new Error('char19.bundle.js not loaded');
+    const cv = document.getElementById(id + '-cv'), g = cv.getContext('2d');
+    const s = cv.width / 2 / 520, W = 520 * s, H = 470 * s, t0 = o.t0 || 0, dur = o.dur || 4;
+    const cast = { c19: [o.who || 'lead_mooch', o.outfit || 'original'] };
+    const at = (keys, t, def) => { let v = def; for (const [k, val] of keys || []) if (t >= k) v = val; return v; };
+    const talking = (t) => typeof o.talk === 'function' ? o.talk(t) : (o.talk || []).some(([a, b]) => t >= a && t < b);
+    const draw = (t) => {
+      g.setTransform(2, 0, 0, 2, 0, 0); g.clearRect(0, 0, W, H);
+      C.draw19(g, { x: W / 2, y: H - 40 * s, s: s * (o.k || 1), facing: o.facing ?? 1, cast, t,
+        actions: o.act || [[0, 'idle']], expr: at(o.expr, t, 'neutral'), talk: talking(t), look: o.look, yaw: o.yaw });
+    };
+    const st = { t: 0 }; draw(0);
+    tl.fromTo(st, { t: 0 }, { t: dur, duration: dur, ease: 'none', immediateRender: false, onUpdate: () => draw(st.t) }, t0);
+    return draw;
+  }
+
+  window.T = { c19, c19Play, turn, EXPR, expr, secondary, lips, SLOW, d, cam, INK, SW, rng, S, char, armTo, armSet, mood, brows, blink, look, talk, idle, walk, map, pt, slug, flagSG, flagCN, flagUS, calendar, nameplate, stamp, bubble, badge, chip };
 })();

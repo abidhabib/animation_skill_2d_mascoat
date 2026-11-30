@@ -40,7 +40,7 @@ fi
 [ -e "$P" ] && { echo "exists: $P"; exit 1; }
 
 mkdir -p "$P/compositions" "$P/assets/fonts"
-cp "$ANIM/_kit/toon.js" "$ANIM/_kit/world.js" "$ANIM/_kit/scenes.js" "$P/assets/"
+cp "$ANIM/_kit/toon.js" "$ANIM/_kit/world.js" "$ANIM/_kit/scenes.js" "$ANIM/_kit/char19/char19.bundle.js" "$P/assets/"
 cp "$ANIM/_kit/fonts/"* "$P/assets/fonts/"
 cp "$ANIM/_base/package.json" "$ANIM/_base/hyperframes.json" "$P/"
 sed -i "s/clip-01/clip-$NN/g" "$P/package.json"
@@ -67,6 +67,7 @@ cat > "$P/index.html" <<EOF
     <meta name="viewport" content="width=$W, height=$H" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <script src="assets/world.js"></script>
+    <script src="assets/char19.bundle.js"></script>
     <script src="assets/toon.js"></script>
     <script src="assets/scenes.js"></script>
     <style>
