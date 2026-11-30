@@ -3,14 +3,14 @@
  "aspect": "16:9",
  "resolution": "1080p",
  "fps": 30,
- "style": "cozy",
+ "style": "clean",
  "voiceover": "input/voiceover.mp3",
  "script": "input/script.txt",
- "duration": 46.418,
+ "duration": 37.395,
  "captions": false,
  "bars": "none",
- "fadeIn": 0.5,
- "fadeOut": 0.8,
+ "fadeIn": 0.15,
+ "fadeOut": 0.35,
  "music": {
   "enabled": true,
   "gainDb": -22

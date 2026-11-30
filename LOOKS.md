@@ -11,8 +11,11 @@ Before building a video, fill ONE new row. Compare with the rows above and chang
 | V04 Unsaid Boxes | street porches (custom), kitchen3d, phone | dawn / sunset purple | dawn, sunset | doorbells, boxes drop | tilt, travel | same pill |
 | V05 Paid To Ignore | living room, drawer, kitchen3d, window | indigo / amber | day to night | phone + counter | close-ups | same pill |
 | V06 One Note A Day | note wall (new, `engine/notewall.js`), supermarket, rooftop gold-teal, night bus, repair shop, rain street | deep teal + butter yellow | midnight, rain | paper slap in the dark | slow push-ins, object macro | none |
-| V07 Running From | bedroom at night (2D), amber desk flashback, sunrise rooftops, phone POV | cobalt night + tomato-red creature (`engine/creature.js`) | night | object macro: rusty knife | pull-back from phone, POV | none; tape + note + stamp |
+| V07 Running From | kitchen drawer, one bedroom at day/evening/morning/night, office, checklist wall, art show, phone POV | flat bright colours, style `clean` (no vignette/spotlight) + tomato-red creature (`engine/creature.js`) | follows the script | object macro: rusty knife | pull-back from phone, POV | none; tape + note + stamp |
 | next | | | | | | CHANGE IT |
+
+## Light follows the script (user 2026-11-30)
+No spotlight glows or vignettes on every shot (use style `clean`). Each shot shows the thing the line says; time of day and brightness follow the story, never all dark, all white or all sunset.
 
 ## Used up (avoid for the next 3 videos)
 kitchen3d, purple-to-orange gradient skies, giant face on a glowing gradient as the default close-up, "house window at night" ending, dark pill captions at the same height.

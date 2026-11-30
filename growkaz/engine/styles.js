@@ -31,6 +31,13 @@ export const STYLES = {
       void: { sky: ['#03100c', '#08201a'], rim: '#7dffb0' },
     },
   },
+  clean: {
+    name: 'Clean Daylight', desc: 'No vignette or spotlight, almost no bloom: scene colours show as drawn (user 2026-11-30).',
+    ink: '#1b1424', inkFar: '#3a3048', feature: '#fff4e6', rimWidth: 3,
+    ui: { ...UI },
+    grade: { contrast: 1.02, sat: 1.05, lift: [0.0, 0.0, 0.0], gamma: [1.0, 1.0, 1.0], gain: [1.0, 1.0, 1.0], vignette: 0.0, grain: 0.012, bloom: 0.08 },
+    moods: {},
+  },
   cozy: {
     name: 'Cozy Studio', desc: "The user's channel look (2026-11-21): near-natural colours, a gentle warm cast, soft contrast, light vignette and grain.",
     ink: '#1b1424', inkFar: '#3a3048', feature: '#fff4e6', rimWidth: 3,
