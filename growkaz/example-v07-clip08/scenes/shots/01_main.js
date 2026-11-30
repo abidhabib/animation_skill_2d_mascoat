@@ -1,0 +1,71 @@
+// V07 Clip 8 "CHANGE THE ROOM": Thursday into evening: the experiment, the hallway, one bad line.
+import { E, registerShot as reg, ease, prog, clamp, lerp, rr, seg, circle, alpha, text, rng } from '/engine/core.js';
+import { drawToon, bigToonFace, HERO } from '/engine/toon2d.js';
+import { cam } from '/engine/cine.js';
+import { D } from '/engine/props2d.js';
+import { INK, box, poly, flat, floorAt, wash, at, room, chair } from '/engine/v07.js';
+import { sky, deep } from '/engine/skies.js';
+import { crit, popIn, card, label, arm, sketchbook, openBook, pencil, phone, arrowAt } from '/engine/v07b.js';
+
+const woodDesk = (g) => { flat(g, ['#e8a45c', '#c4743c', '#8a4430']); for (let i = 0; i < 7; i++) seg(g, [[-100, 80 + i * 165], [2020, 130 + i * 165]], 5, 'rgba(90,40,20,.32)'); };
+// the hallway: coral wall, a shelf for the phone, the bright bedroom doorway
+function hallway(g, t, o = {}) { flat(g, ['#5a2c78', '#a8407c', '#f0705c']); floorAt(g, 880, '#7a4438'); for (let i = 0; i < 8; i++) seg(g, [[-100 + i * 300, 882], [-500 + i * 400, 1100]], 4, 'rgba(30,10,20,.35)');
+  box(g, 1260, 150, 420, 735, '#8a4c34', 20, 10); box(g, 1300, 190, 340, 695, '#ffd878', 10, 8); sketchbook(g, 1470, 700, 0.6, -0.1); box(g, 1340, 760, 260, 26, '#a8603c', 8, 6);
+  box(g, 260, 620, 420, 40, '#c4845a', 14, 8); for (const d of [300, 610]) box(g, d, 660, 30, 224, '#8a5440', 8, 6); D.plant(g, 820, 882, 1.1, { kind: 'tall', t }); box(g, 330, 230, 280, 220, '#ffd86a', 12, 9); circle(g, 470, 340, 54, '#2f9a80'); }
+function deskRoom(g, t, o = {}) { room(g, t, { time: o.time || 'evening', desk: false }); chair(g, 600, 1000, 1.1); drawToon(g, { x: 600, y: 1000, s: 2.65, cast: HERO, action: 'sit', t, facing: 1, yaw: 0.6, expr: o.expr || 'focused', look: o.look || [0.8, 0.5] });
+  box(g, 720, 780, 760, 46, '#c4845a', 14); for (const d of [760, 1410]) box(g, d, 826, 36, 160, '#8a5440', 8); if (o.book !== false) { poly(g, [[880, 725], [1050, 718], [1080, 780], [905, 780]], '#fffefa'); poly(g, [[1050, 718], [1220, 725], [1255, 780], [1080, 780]], '#fffefa'); } if (o.pencil !== false) pencil(g, [1300, 760], [1420, 740], 18); if (o.cs) crit(g, o.cx ?? 1660, 980, o.cs, t, { look: [-1, -0.2] }); }
+// a page that fills with deliberately bad lines
+const line = (g, pts, k, w = 14, col = '#3a4a8a') => { if (k <= 0) return pts[0]; const n = (pts.length - 1) * clamp(k), i = Math.min(pts.length - 2, Math.floor(n)), f = n - i, tip = [lerp(pts[i][0], pts[i + 1][0], f), lerp(pts[i][1], pts[i + 1][1], f)]; seg(g, [...pts.slice(0, i + 1), tip], w, col); return tip; };
+const BAD1 = [[520, 620], [560, 590], [590, 640], [640, 560], [690, 600], [700, 520], [760, 560], [790, 470], [850, 520]];
+const BAD2 = [[1150, 400], [1220, 520], [1180, 600], [1290, 570], [1250, 680], [1380, 640], [1330, 520], [1440, 500], [1380, 420], [1500, 470]];
+const writer = (g, tip) => { pencil(g, [tip[0] + 260, tip[1] + 250], tip, 30); arm(g, [2000, 1280], [tip[0] + 250, tip[1] + 245]); };
+
+reg('a', { draw(g, t, info) { cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.1, 0.5, 0.45], () => { deep(g, t, 'teal'); bigToonFace(g, 700, 640, 290, { cast: HERO, expr: 'determined', t, look: [0.6, -0.2] }); label(g, 1420, 420, t, at(info, 'experiment', 0.9) - 0.15, 'experiment #1', { size: 84 }); }); } });
+reg('b', { draw(g, t, info) { const tx = at(info, 'challenge', 1.0);
+  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.06, 0.5, 0.5], () => { deep(g, t, 'crimson'); popIn(g, 960, 540, t, 0.02, () => { card(g, 1100, 560); text(g, '30-DAY', 0, -150, { size: 130, color: '#e8602e' }); text(g, 'CHALLENGE!!!', 0, 20, { size: 120, color: '#e8602e' }); const k = prog(t, tx, tx + 0.3); if (k > 0) for (const d of [-1, 1]) seg(g, [[-460 * d, -230], [-460 * d + 920 * d * k, -230 + 460 * k]], 40, '#2a1830'); }); }); } });
+reg('c', { draw(g, t, info) { cam(g, t, info.dur, [1.1, 0.5, 0.5], [1.0, 0.5, 0.5], () => { deep(g, t, 'indigo'); popIn(g, 960, 540, t, 0.02, () => { box(g, -140, -330, 280, 120, '#c4ccd8', 24, 9); poly(g, [[-110, -220], [-110, -80], [-340, 330], [340, 330], [110, -80], [110, -220]], '#e8fbff', 11); poly(g, [[-232, 130], [232, 130], [340, 330], [-340, 330]], '#5ae0a8', 8); }); for (let i = 0; i < 12; i++) { const p = (t * 0.7 + i / 12) % 1; circle(g, 960 + Math.sin(i * 2.4) * 180 * (1 - p * 0.5), 830 - p * 260, 10 + 14 * (1 - p), alpha('#ffffff', 0.8)); } }); } });
+// d: you put your phone in the hallway
+reg('d', { draw(g, t, info) { const k = ease.inOut(prog(t, 0.15, info.dur * 0.75));
+  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.14, 0.35, 0.55], () => { hallway(g, t); drawToon(g, { x: 960, y: 1010, s: 2.6, cast: HERO, action: 'reach', t, facing: -1, yaw: 0.7, expr: 'determined', look: [0.8, 0.2] }); g.save(); g.translate(lerp(760, 470, k), lerp(600, 585, k)); g.rotate(1.45); phone(g, 0.6); g.restore(); }); } });
+reg('e', { draw(g, t, info) { const k = ease.inOut(prog(t, 0.05, info.dur - 0.1));
+  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.08, 0.5, 0.5], () => { woodDesk(g); const items = [[500, 400, () => D.mug(g, 0, 60, 2.0, { t }), -1], [1380, 330, () => D.bookStack(g, 0, 80, 1.8), 1], [600, 800, () => { box(g, -150, -100, 300, 200, '#8a7ae8', 20, 8); }, -1], [1300, 780, () => D.alarmClock(g, 0, 90, 1.5, { h: 4, m: 20 }), 1]];
+    for (const [x, y, fn, d] of items) { g.save(); g.translate(x + d * 1300 * k, y); fn(); g.restore(); } box(g, 960 + Math.sin(t * 14) * 420 - 140, 560, 280, 150, '#ffd04a', 46, 9); arm(g, [1900, 1250], [960 + Math.sin(t * 14) * 420 + 80, 640]); }); } });
+reg('f', { draw(g, t, info) { const k = ease.outBack(prog(t, 0.2, 0.8));
+  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.12, 0.5, 0.5], () => { woodDesk(g); if (k < 0.55) sketchbook(g, 960, 560, 3.4, -0.04); else openBook(g, 960, 560, 1250 * Math.min(1.05, k), 760); }); } });
+reg('g', { draw(g, t, info) { const tp = at(info, 'page', 1.1), tn = at(info, 'nothing', 2.1);
+  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.1, 0.5, 0.5], () => { woodDesk(g); if (t > tp - 0.1) openBook(g, 960, 540, 900, 640); popIn(g, 960, 540, t, 0.1, () => pencil(g, [-330, 300], [330, -230], 44)); label(g, 380, 150, t, 0.1, '1 pencil', { size: 72 }); label(g, 1530, 150, t, tp, '1 page', { size: 72 }); label(g, 960, 940, t, tn, 'nothing else', { size: 72 }); }); } });
+// h: research on habits
+reg('h', { draw(g, t, info) { const n1 = at(info, 'wendy', 0.65);
+  cam(g, t, info.dur, [1.08, 0.5, 0.5], [1.0, 0.5, 0.5], () => { deep(g, t, 'plum'); popIn(g, 960, 560, t, 0.05, () => { g.rotate(-0.025); card(g, 1280, 840); box(g, -640, -420, 1280, 130, '#3a48a8', 40, 10); text(g, 'HABIT RESEARCH', 0, -352, { size: 72, color: '#ffffff' }); if (t > n1) text(g, 'Wendy Wood', 0, -150, { size: 128, color: INK });
+      text(g, 'surroundings matter', 0, 20, { size: 76, color: '#2f9a62' }); for (let i = 0; i < 4; i++) seg(g, [[-500, 130 + i * 62], [i === 3 ? 80 : 500, 130 + i * 62]], 16, '#d8d4e8'); const k = prog(t, at(info, 'surroundings', 3.3), at(info, 'surroundings', 3.3) + 0.5); if (k > 0) seg(g, [[-390, 62], [-390 + 780 * k, 62]], 16, '#ffd04a'); }); }); } });
+// i: repeated behaviour becomes tied to familiar cues
+reg('i', { draw(g, t, info) { const tc = at(info, 'cues', 2.3);
+  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.07, 0.5, 0.5], () => { deep(g, t, 'navy'); const a = t * 2.6; popIn(g, 460, 540, t, 0.1, () => { card(g, 520, 520); D.plant(g, -110, 130, 0.8, { kind: 'round', t }); box(g, 20, -60, 200, 190, '#8a7ae8', 30, 8); text(g, 'same place', 0, 190, { size: 62, color: INK }); }); popIn(g, 1460, 540, t, 0.45, () => { card(g, 520, 520); phone(g, 0.95); text(g, 'same habit', 0, 190, { size: 62, color: INK }); });
+    popIn(g, 960, 540, t, tc - 0.9, () => { g.rotate(a); for (const d of [0, Math.PI]) { g.save(); g.rotate(d); g.strokeStyle = '#ffd04a'; g.lineWidth = 36; g.lineCap = 'round'; g.beginPath(); g.arc(0, 0, 160, 0.3, 2.5); g.stroke(); arrowAt(g, Math.cos(2.7) * 160, Math.sin(2.7) * 160, 2.7 + 1.57, 0.55, '#ffd04a'); g.restore(); } }); }); } });
+// j: when distraction is easiest, the habit repeats and repeats
+reg('j', { draw(g, t, info) { const to = at(info, 'countless', 3.4);
+  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.14, 0.5, 0.5], () => { deep(g, t, 'crimson'); const n = t < to ? 1 : Math.min(24, 1 + Math.floor((t - to) * 18)); for (let i = 0; i < 24; i++) { if (i >= n) continue; const x = n === 1 ? 960 : 260 + (i % 8) * 200, y = n === 1 ? 560 : 330 + Math.floor(i / 8) * 280; g.save(); g.translate(x, y); g.scale(n === 1 ? 1.7 : 0.72, n === 1 ? 1.7 : 0.72); g.rotate(Math.sin(i + t * 3) * 0.06); phone(g, 1); g.restore(); } label(g, 960, 120, t, 0.6, 'easiest thing to do', { size: 70 }); }); } });
+// k: so you change what's available
+reg('k', { draw(g, t, info) { cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.08, 0.5, 0.52], () => { deep(g, t, 'teal'); popIn(g, 960, 540, t, 0.1, () => { card(g, 1100, 620); box(g, -420, -90, 260, 200, '#c4844c', 20, 8); box(g, 160, -90, 260, 200, '#2f9a80', 20, 8); const a = ease.inOut(prog(t, 0.4, 1.1)); phone(g, 0); g.save(); g.translate(lerp(290, -290, a), -90 - Math.sin(a * 3.14) * 200); phone(g, 0.7); g.restore(); g.save(); g.translate(lerp(-290, 290, a), 40 - Math.sin(a * 3.14) * 60); sketchbook(g, 0, 0, 0.7); g.restore(); text(g, 'swap them', 0, 220, { size: 90, color: INK }); }); }); } });
+reg('l', { draw(g, t, info) { const tu = at(info, 'uncomfortable', 1.4);
+  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.08, 0.5, 0.52], () => { hallway(g, t); g.save(); g.translate(470, 585); g.rotate(1.45); phone(g, 0.6); g.restore(); label(g, 470, 500, t, 0.2, 'still yours', { size: 64 }); crit(g, 1060, 960, 2.0 * ease.outBack(prog(t, tu - 0.2, tu + 0.3)) + 0.001, t, { look: [-0.6, 0] }); label(g, 1010, 270, t, tu, 'feeling: still there', { size: 62, color: '#c82838' }); }); } });
+// m: escaping now needs getting up, walking through the door, choosing to leave
+reg('m', { draw(g, t, info) { const tu = at(info, 'getting', 1.55), tw = at(info, 'walking', 2.15), tc = at(info, 'choosing', 4.1);
+  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.06, 0.5, 0.5], () => { sky(g, t, 'dusk'); floorAt(g, 900, '#4a3270'); const step = (i, t0, str) => popIn(g, 420 + i * 540, 720 - i * 170, t, t0, () => { box(g, -230, -10, 460, 190 + i * 170, '#c4845a', 20, 10); circle(g, 0, -110, 84, '#ffd04a'); g.strokeStyle = INK; g.lineWidth = 9; g.stroke(); text(g, String(i + 1), 0, -104, { size: 96, color: INK }); text(g, str, 0, 80, { size: 64, color: '#fffdf8' }); }); step(0, tu - 0.1, 'get up'); step(1, tw - 0.1, 'walk out'); step(2, tc - 0.1, 'choose it'); }); } });
+reg('n', { draw(g, t, info) { cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.15, 0.5, 0.52], () => { woodDesk(g); openBook(g, 960, 540, 1300, 780); const tip = line(g, [[480, 640], [900, 600]], prog(t, 0.5, info.dur - 0.2), 16); writer(g, tip); label(g, 960, 130, t, 0.3, 'just move your hand', { size: 76 }); }); } });
+reg('o', { draw(g, t, info) { const th = at(info, 'harder', 1.5), te = at(info, 'easier', 3.0), k = ease.inOut(prog(t, 0.5, 1.7));
+  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.06, 0.5, 0.5], () => { deep(g, t, 'indigo'); poly(g, [[900, 940], [960, 700], [1020, 940]], '#c4ccd8', 10); g.save(); g.translate(960, 700); g.rotate(-0.2 * k + Math.sin(t * 5) * 0.012); box(g, -720, -24, 1440, 48, '#ffd04a', 20, 10);
+    g.save(); g.translate(-540, -190); g.rotate(0.2 * k); sketchbook(g, 0, 0, 1.2); g.restore(); g.save(); g.translate(540, -190); g.rotate(0.2 * k); phone(g, 1.15); g.restore(); g.restore(); label(g, 520, 150, t, te - 0.3, 'easier', { size: 100, color: '#1f7a4a' }); label(g, 1420, 150, t, th - 0.3, 'harder', { size: 100, color: '#c82838' }); }); } });
+reg('p', { draw(g, t, info) { cam(g, t, info.dur, [1.0, 0.5, 0.45], [1.15, 0.5, 0.45], () => { deep(g, t, 'amber'); bigToonFace(g, 960, 630, 300, { cast: HERO, expr: 'mischievous', t, look: [0, 0] }); label(g, 960, 150, t, at(info, 'ridiculous', 0.9), 'a ridiculous promise', { size: 80 }); }); } });
+reg('q', { draw(g, t, info) { const a = at(info, 'not', 0.15, 0), b = at(info, 'not', 1.3, 1), o = at(info, 'one', 2.75, 1);
+  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.08, 0.5, 0.52], () => { deep(g, t, 'navy'); const no = (y, t0, str) => { label(g, 960, y, t, t0, str, { size: 80, w: 860 }); const k = prog(t, t0 + 0.4, t0 + 0.7); if (k > 0) seg(g, [[590, y + 6], [590 + 740 * k, y - 6]], 24, '#ff3a30'); }; no(220, a, 'five drawings'); no(460, b, 'one finished drawing'); popIn(g, 960, 790, t, o - 0.15, () => { box(g, -560, -150, 1120, 300, '#2f9a62', 60, 12); text(g, 'ONE BAD LINE', 0, 8, { size: 130, color: '#ffffff' }); }); }); } });
+reg('r', { draw(g, t, info) { cam(g, t, info.dur, [1.08, 0.45, 0.52], [1.18, 0.4, 0.55], () => { woodDesk(g); openBook(g, 960, 540, 1300, 780); const tip = line(g, BAD1, prog(t, 0.1, 1.2), 18); writer(g, tip); label(g, 1450, 220, t, at(info, 'terrible', 0.35) + 0.2, 'terrible.', { size: 90, color: '#c82838' }); }); } });
+reg('s', { draw(g, t, info) { const tw = at(info, 'worse', 2.2);
+  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.1, 0.55, 0.5], () => { woodDesk(g); openBook(g, 960, 540, 1300, 780); line(g, BAD1, 1, 18); const tip = line(g, BAD2, prog(t, 0.3, tw), 18, '#8a3a5a'); if (t < tw + 0.2) writer(g, tip); label(g, 1420, 180, t, tw, 'even worse', { size: 90, color: '#c82838' }); }); } });
+// t: but look: the creature shrinks slightly
+reg('t', { draw(g, t, info) { const k = ease.inOut(prog(t, 0.35, 1.2));
+  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.14, 0.62, 0.55], () => deskRoom(g, t, { expr: 'surprised', look: [1, 0], cs: lerp(2.7, 1.9, k), cx: 1630 })); } });
+reg('u', { draw(g, t, info) { const tf = at(info, 'fearless', 2.0);
+  cam(g, t, info.dur, [1.0, 0.5, 0.5], [1.07, 0.5, 0.5], () => { deep(g, t, 'plum'); const no = (x, t0, str) => popIn(g, x, 540, t, t0, () => { card(g, 720, 520); text(g, str, 0, -120, { size: 100, color: INK }); circle(g, 0, 90, 120, '#e8302a'); for (const d of [-1, 1]) seg(g, [[-50 * d, 40], [50 * d, 140]], 32, '#ffffff'); }); no(540, 0.35, 'talented'); no(1390, tf - 0.15, 'fearless'); }); } });
+reg('v', { draw(g, t, info) { const tp = at(info, 'possible', 1.2);
+  cam(g, t, info.dur, [1.15, 0.45, 0.5], [1.0, 0.5, 0.5], () => { deskRoom(g, t, { expr: t < tp ? 'hopeful' : 'happy', cs: 1.7 }); label(g, 960, 150, t, tp - 0.3, 'beginning is possible', { size: 84, color: '#1f7a4a' }); }); } });

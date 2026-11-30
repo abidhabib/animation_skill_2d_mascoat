@@ -1,0 +1,23 @@
+{
+ "title": "V07 Clip 7",
+ "aspect": "16:9",
+ "resolution": "1080p",
+ "fps": 30,
+ "style": "clean",
+ "voiceover": "input/voiceover.mp3",
+ "script": "input/script.txt",
+ "duration": 49.177,
+ "captions": false,
+ "bars": "none",
+ "fadeIn": 0.15,
+ "fadeOut": 0.35,
+ "music": {
+  "enabled": true,
+  "gainDb": -22
+ },
+ "sfx": {
+  "enabled": true,
+  "gainDb": -6
+ },
+ "loudness": -14
+}
