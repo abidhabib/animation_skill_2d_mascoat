@@ -7,3 +7,9 @@ The GrowKaz Character 19 rig (46 emotions, 43 actions, all cast ids incl. `lead_
 - Markup (inside the camera group): `T.c19({ id:'hero', x:760, y:900, s:2.2 })` (x,y = ground point; ~270*s tall).
 - Acting: `T.c19Play(tl, 'hero', { who:'lead_mooch', outfit:'original', facing:1, t0:0, dur:6, act:[[0,'idle'],[0.6,'wave'],[2.2,'explain']], expr:[[0,'happy'],[2.2,'teasing']], talk:[[2.3,4.0]] })`.
 - Lists: `C19.ACTIONS`, `C19.EMOTION_NAMES`, `Object.keys(C19.PEOPLE)`, `Object.keys(C19.OUTFITS)`. Example: `_kit/char19/example.html`, render `docs/Char19 in SVG kit - test.mp4`.
+
+## Hero revamp: MOOCH 2.0 (2026-11-30)
+New Thinkle hero, original design: curly mop with a cowlick spiral on top, big glossy eyes, thick brows, button nose, freckles, rosy cheeks, the acting curled moustache (kept as the brand), teal bomber over a mustard tee, navy jeans.
+- Cast id `['lead_v2','thinkle']`. SVG kit: `T.c19Play(tl, id, { who:'lead_v2', outfit:'thinkle', ... })`. GrowKaz engine: `cast: HERO_V2` from `/engine/toon2d.js`.
+- Code: `growkaz/engine/heroheads.js` (`mooch2`, via look.head), registered in `growkaz/engine/char19.js`. Sheet: `docs/HERO_V2_Mooch2.png`.
+- The old `HERO` (lead_mooch, navy tee) is unchanged, so videos already in progress keep their look.

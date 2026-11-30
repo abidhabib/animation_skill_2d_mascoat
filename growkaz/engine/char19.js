@@ -9,6 +9,7 @@ import { POSES } from '/engine/rig2d.js';
 import { NEW_HEADS } from '/engine/newheads.js';
 import { COOL_FACES } from '/engine/coolfaces.js';
 import { MEME_FACES } from '/engine/memefaces.js';
+import { HERO_HEADS } from '/engine/heroheads.js';
 
 const R = window.Character19, Cast = window.Cast;
 // our story's own people, added on top of the reference cast (cast.js stays verbatim)
@@ -27,6 +28,10 @@ for (const [k, face] of Object.entries(MEME_FACES)) Cast.people['lead_' + k] = [
 // Ordinary Mind looks: black jacket + cheeky face, cast.c19 = ['om_shades' | 'om_smirk' | 'om_wink', 'rebel']
 Cast.outfits.rebel = ['Black jacket', 'jacket', '#3a3747', '#2b2f3d', '#f2b530'];
 for (const [k, face] of Object.entries(COOL_FACES)) Cast.people['om_' + k] = ['Ordinary Mind, ' + k, 'rebel', { face }];
+
+// REVAMPED Thinkle hero (2026-11-30): MOOCH 2.0 head + signature outfit (teal bomber over a mustard tee). cast.c19 = ['lead_v2', 'thinkle']
+Cast.outfits.thinkle = ['Teal bomber', 'jacket', '#2f8f8a', '#33384a', '#f2b33a'];
+Cast.people.lead_v2 = ['Main character v2 (Mooch 2.0)', 'thinkle', { head: HERO_HEADS.mooch2, height: 1, build: 1.02 }];
 
 for (const [k, head] of Object.entries(NEW_HEADS)) Cast.people['om_' + k] = ['Ordinary Mind, ' + k, 'rebel', { head }];
 
