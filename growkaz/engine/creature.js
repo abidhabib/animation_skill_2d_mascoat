@@ -5,7 +5,7 @@ import { circle, seg, alpha, glow, rr } from '/engine/core.js';
 
 const INK = '#1d1418';
 export function creature(g, x, y, s, t, o = {}) {
-  const col = o.color || '#e8432e', dark = '#b52a22', light = '#ff7a58';
+  const col = o.color || '#e8432e', dark = o.dark || '#b52a22', light = o.light || '#ff7a58';   // pass color + dark + light together for other people's creatures
   const live = o.frozen ? 0 : 1, br = Math.sin(t * 3.2) * 0.03 * live, sq = o.squash || 0;
   const [lx, ly] = o.look || [0, 0], mood = o.mood || 'watch';
   g.save(); g.translate(x, y);
