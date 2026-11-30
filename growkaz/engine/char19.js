@@ -9,7 +9,7 @@ import { POSES } from '/engine/rig2d.js';
 import { NEW_HEADS } from '/engine/newheads.js';
 import { COOL_FACES } from '/engine/coolfaces.js';
 import { MEME_FACES } from '/engine/memefaces.js';
-import { HERO_HEADS } from '/engine/heroheads.js';
+import { HERO_HEADS, toonHead } from '/engine/heroheads.js';
 
 const R = window.Character19, Cast = window.Cast;
 // our story's own people, added on top of the reference cast (cast.js stays verbatim)
@@ -32,6 +32,14 @@ for (const [k, face] of Object.entries(COOL_FACES)) Cast.people['om_' + k] = ['O
 // REVAMPED Thinkle hero (2026-11-30): MOOCH 2.0 head + signature outfit (teal bomber over a mustard tee). cast.c19 = ['lead_v2', 'thinkle']
 Cast.outfits.thinkle = ['Teal bomber', 'jacket', '#2f8f8a', '#33384a', '#f2b33a'];
 Cast.people.lead_v2 = ['Main character v2 (Mooch 2.0)', 'thinkle', { head: HERO_HEADS.mooch2, height: 1, build: 1.02 }];
+
+// UPGRADED cast (2026-11-30): every person also exists as '<id>_v2' with the new round toon head (same skin, hair colour, build, outfit).
+const V2 = { niko: { hair: 'fade', stubble: true }, ines: { hair: 'bob', lashes: true, freckles: true }, tess: { hair: 'bun', lashes: true, glasses: true },
+  omar: { hair: 'crop', moustache: 'plain', stubble: true }, mara: { hair: 'wave', lashes: true }, leon: { hair: 'fade', glasses: true, aged: true, moustache: 'plain' },
+  june: { hair: 'bun', lashes: true, aged: true }, ivo: { hair: 'wave', moustache: 'plain', stubble: true }, alma: { hair: 'bob', glasses: true, aged: true, lashes: true },
+  mom: { hair: 'bob', lashes: true }, sam: { hair: 'curls' }, dad: { hair: 'crop', glasses: true, aged: true, moustache: 'plain' },
+  youngdad: { hair: 'crop', glasses: true, moustache: 'plain' }, mia: { hair: 'bun', lashes: true, freckles: true }, kid: { hair: 'mop', cowlick: true, freckles: true } };
+for (const [id, o] of Object.entries(V2)) { const [name, outfit, f] = Cast.people[id]; Cast.people[id + '_v2'] = [name + ' (v2)', outfit, { ...f, head: toonHead({ ...o, hairCol: f.hair }) }]; }
 
 for (const [k, head] of Object.entries(NEW_HEADS)) Cast.people['om_' + k] = ['Ordinary Mind, ' + k, 'rebel', { head }];
 

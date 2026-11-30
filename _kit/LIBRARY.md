@@ -13,3 +13,9 @@ New Thinkle hero, original design: curly mop with a cowlick spiral on top, big g
 - Cast id `['lead_v2','thinkle']`. SVG kit: `T.c19Play(tl, id, { who:'lead_v2', outfit:'thinkle', ... })`. GrowKaz engine: `cast: HERO_V2` from `/engine/toon2d.js`.
 - Code: `growkaz/engine/heroheads.js` (`mooch2`, via look.head), registered in `growkaz/engine/char19.js`. Sheet: `docs/HERO_V2_Mooch2.png`.
 - The old `HERO` (lead_mooch, navy tee) is unchanged, so videos already in progress keep their look.
+
+## Round-face upgrade for the whole cast (2026-11-30)
+All heads now share the new round toon style (`growkaz/engine/heroheads.js`, `toonHead({hair, hairCol, lashes, glasses, aged, moustache, stubble, freckles, cowlick})`).
+- Every person has an upgraded twin `<id>_v2`: kid, mom, dad, sam, mia, youngdad, niko, ines, tess, omar, mara, leon, june, ivo, alma (same skin, hair colour, build, outfit). Sheet: `docs/CAST_V2.png`.
+- SVG kit: `T.c19Play(tl, id, { who:'mom_v2', outfit:'cardigan', ... })`. GrowKaz engine: `cast: up2(MOM)` (`up2` from `/engine/toon2d.js`), hero `HERO_V2`.
+- Old ids are unchanged, so videos already in progress keep their look.

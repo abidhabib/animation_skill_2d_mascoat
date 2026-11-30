@@ -25,6 +25,7 @@ export const DAD = { c19: ['dad', 'cardigan'], skin: '#e4b48c', hair: 'short', h
 export const KID = { ...HERO, c19: ['kid', 'marine'], stache: null, beard: null, top: '#e0562f', topDark: '#b0402a', collar: '#b0402a', sleeves: null, legs: '#4a78b8', belt: null };   // young Abid (flashbacks)
 export const YOUNG_DAD = { ...DAD, c19: ['youngdad', 'uniform'], hairColor: '#4a3020' };                                                                                   // Dad, 20 years younger
 export const HERO_V2 = { ...HERO, c19: ['lead_v2', 'thinkle'], top: '#2f8f8a', topDark: '#22706b', collar: '#f2b33a' };   // Thinkle hero REVAMP 2026-11-30: Mooch 2.0 (docs/HERO_V2_Mooch2.png)
+export const up2 = (p) => ({ ...p, c19: [p.c19[0] + '_v2', p.c19[1]] });   // upgraded round-face version of any cast preset: up2(MOM), up2(DAD), up2(SAM)...
 export const OM_HERO = { ...HERO, c19: ['om_strategist', 'rebel'] };   // Ordinary Mind channel: THE STRATEGIST (user pick 2026-11-26)
 export const MIA = { c19: ['mia', 'marine'] };
 export const SHOPPER = (i) => ({ c19: [['mara', 'cardigan'], ['omar', 'workwear'], ['june', 'workwear'], ['ines', 'marine']][i % 4], ...[{ skin: '#f5d6b8', hair: 'bun', hairColor: '#5a3825', top: '#c96f8a', topDark: '#8d4a60', legs: '#4a3f6e', eyes: 'dark', lashes: true },
