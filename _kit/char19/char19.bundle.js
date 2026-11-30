@@ -1896,6 +1896,7 @@
     }
     if (k === "bob") P3(g, "M -60 34 C -70 -44 -40 -80 0 -80 C 40 -80 70 -44 60 34 Q 52 44 40 36 L 40 0 L -40 0 L -40 36 Q -52 44 -60 34 Z", H);
     if (k === "long") P3(g, "M -62 96 C -74 -44 -42 -82 0 -82 C 42 -82 74 -44 62 96 Q 40 106 30 90 L 30 0 L -30 0 L -30 90 Q -40 106 -62 96 Z", H);
+    if (k === "swoop") P3(g, "M -60 2 C -70 -66 -24 -96 8 -94 C 52 -92 72 -60 60 2 Q 56 14 50 6 L -52 6 Q -56 14 -60 2 Z", H);
     if (k === "bun") {
       O2(g, 0, -80, 23, 21, H, 2.5);
       P3(g, "M -12 -86 q 12 -8 24 0", null, 2, mix2(H, "#ffffff", 0.3));
@@ -1929,6 +1930,12 @@
       P3(g, d, H);
       P3(g, "M -30 -56 C -12 -72 20 -74 38 -60", null, 2.4, HL);
     }
+    if (k === "swoop") {
+      P3(g, "M -14 -88 L -10 -108 L 2 -90 Z M 6 -92 L 22 -110 L 22 -88 Z M 26 -86 L 44 -98 L 38 -80 Z", H);
+      const d = "M -56 -6 C -62 -54 -40 -88 -2 -92 C 36 -96 64 -70 58 -16 L 50 -40 L 46 -24 L 36 -44 L 26 -32 L 16 -50 L 4 -38 L -8 -52 L -20 -40 L -30 -50 L -40 -34 L -48 -42 Z";
+      P3(g, d, H);
+      P3(g, "M -40 -66 C -20 -82 10 -84 34 -72 M -30 -52 C -14 -64 8 -66 26 -58 M 12 -88 q 8 -6 12 -14", null, 2.4, HL);
+    }
     if (k === "bob" || k === "long") {
       const d = "M -54 -8 C -58 -62 -22 -80 0 -80 C 32 -80 58 -60 54 -8 C 46 -30 32 -42 14 -40 Q 4 -30 -6 -42 C -24 -42 -44 -30 -54 -8 Z";
       P3(g, d, H);
@@ -1937,7 +1944,7 @@
   }
   function eye3(g, c, o, x, open, side) {
     if (x === null) return;
-    const e = c.e, k = blinkK4(c), r = 12.5, op = cl(open, 0, 1.5) * k, h = r * 1.08 * Math.min(1.3, op), y = -6;
+    const e = c.e, k = blinkK4(c), r = o.eyeR || 12.5, op = cl(open, 0, 1.5) * k, h = r * 1.08 * Math.min(1.3, op), y = -6;
     if (h < 2.6) {
       P3(g, `M ${x - r} ${y + 1} Q ${x} ${e.curve > 0.15 ? y - 9 : y + 6} ${x + r} ${y + 1}`, null, 3.4);
       return;
@@ -1945,10 +1952,10 @@
     const d = `M ${x - r} ${y} a ${r} ${h} 0 1 0 ${2 * r} 0 a ${r} ${h} 0 1 0 ${-2 * r} 0 Z`;
     P3(g, d, "#fffdf7", 0);
     clip(g, d, () => {
-      const px = x + e.lookX * r * 0.42, py = y + e.lookY * h * 0.35 + 1, pr = op > 1.25 ? 4.4 : 6.6;
+      const px = x + e.lookX * r * 0.42, py = y + e.lookY * h * 0.35 + 1, pr = (op > 1.25 ? 4.4 : 6.6) * (o.iris2 || 1);
       O2(g, px, py, pr, pr * 1.06, o.iris || "#6a3a1c");
       O2(g, px, py, pr * 0.58, pr * 0.62, "#110a08");
-      O2(g, px + 2.4, py - 2.8, 2.1, 2.1, "#fff");
+      O2(g, px + 2.4 * (o.iris2 || 1), py - 2.8 * (o.iris2 || 1), 2.1 * (o.iris2 || 1), 2.1 * (o.iris2 || 1), "#fff");
       O2(g, px - 2.2, py + 2.6, 1, 1, "#fff");
       const lid = Math.max(0, 1 - open) * h * 1.25;
       if (lid > 0.5) {
@@ -1968,12 +1975,12 @@
     if (o.lashes) for (const i of [0, 1]) P3(g, `M ${x + side * (r - 2 + i * 1)} ${y - h * (0.55 - i * 0.35)} l ${side * 6} ${-4 + i * 2}`, null, 2.4);
     if (o.aged) P3(g, `M ${x - r * 0.7} ${y + h + 4} Q ${x} ${y + h + 7} ${x + r * 0.7} ${y + h + 4}`, null, 1.4, "#b07a5e");
   }
-  function brows3(g, c, eyes, H) {
+  function brows3(g, c, eyes, H, th = 1) {
     const e = c.e;
     eyes.forEach((x, i) => {
       if (x === null) return;
       const side = i ? 1 : -1, ang = i ? e.browR : e.browL, up = i ? e.browYR : e.browYL, y = -28 + up * 52, s = ang * 26;
-      P3(g, `M ${x - 13 * side} ${y + s * 0.5 * side + 2} Q ${x} ${y - 6} ${x + 13 * side} ${y - s * 0.5 * side - 1} L ${x + 12 * side} ${y - s * 0.5 * side + 4} Q ${x} ${y} ${x - 13 * side} ${y + s * 0.5 * side + 6} Z`, H, 1.6, H);
+      P3(g, `M ${x - 13 * side} ${y + s * 0.5 * side + 2} Q ${x} ${y - 6} ${x + 13 * side} ${y - s * 0.5 * side - 1} L ${x + 12 * side} ${y - s * 0.5 * side + 4 * th} Q ${x} ${y - 6 + 6 * th} ${x - 13 * side} ${y + s * 0.5 * side + 2 + 4 * th} Z`, H, 1.6, H);
     });
   }
   function mouth3(g, c, mx, y) {
@@ -2076,23 +2083,25 @@
       cheeks(g, c, o, eyes);
       eye3(g, c, o, eyes[0], c.e.eyeL, -1);
       eye3(g, c, o, eyes[1], c.e.eyeR, 1);
-      brows3(g, c, eyes, H);
       const nose2 = mix2(c.skin, "#c86a4a", 0.22);
-      O2(g, mx + (pr ? 12 : 0), 11, 7.5, 6, nose2, 2.2);
-      O2(g, mx + (pr ? 10 : -2), 9, 2.2, 1.6, "rgba(255,255,255,.55)");
+      const ns = o.nose || 1;
+      O2(g, mx + (pr ? 12 : 0), 12, 7.5 * ns, 6 * ns, nose2, 2.2 * Math.sqrt(ns));
+      O2(g, mx + (pr ? 10 : -2), 10, 2.2 * ns, 1.6 * ns, "rgba(255,255,255,.55)");
       if (o.aged) for (const sd of [-1, 1]) P3(g, `M ${mx + sd * 22} 22 q ${sd * 4} 8 ${sd * 1} 16`, null, 1.5, "#b07a5e");
-      mouth3(g, c, mx, o.moustache ? 40 : 34);
+      mouth3(g, c, mx, o.moustache ? 40 : o.mouthY || 34);
       if (o.moustache) moustache(g, c, mx, H, HL, o.moustache);
       if (o.glasses) glasses2(g, c, eyes);
       g.save();
       g.translate(pr ? 6 : c.shift * 0.35, 0);
       hairFront(g, o, H, HL);
       g.restore();
+      brows3(g, c, eyes, H, o.browTh || 1);
       g.restore();
     };
   }
+  var young = toonHead({ hair: "swoop", hairCol: "#2a1d22", eyeR: 14.5, iris2: 1.25, browTh: 0.7, nose: 0.7, mouthY: 31, iris: "#4a2a14" });
   var mooch2 = toonHead({ hair: "mop", hairCol: "#2b1b1c", cowlick: true, moustache: "curl", freckles: true });
-  var HERO_HEADS = { mooch2 };
+  var HERO_HEADS = { mooch2, young };
 
   // ../../../../Documents/YouTube Content/_Studio Kit/growkaz/engine/char19.js
   var R = window.Character19;
@@ -2109,7 +2118,9 @@
   Cast.outfits.rebel = ["Black jacket", "jacket", "#3a3747", "#2b2f3d", "#f2b530"];
   for (const [k, face] of Object.entries(COOL_FACES)) Cast.people["om_" + k] = ["Ordinary Mind, " + k, "rebel", { face }];
   Cast.outfits.thinkle = ["Teal bomber", "jacket", "#2f8f8a", "#33384a", "#f2b33a"];
-  Cast.people.lead_v2 = ["Main character v2 (Mooch 2.0)", "thinkle", { head: HERO_HEADS.mooch2, height: 1, build: 1.02 }];
+  Cast.outfits.fresh = ["Coral bomber", "jacket", "#e2583e", "#3c5a88", "#f6f1e6"];
+  Cast.people.lead_v2 = ["Main character v3 (young)", "fresh", { head: HERO_HEADS.young, skin: "#f7d2b4", shade: "#d9a585", hair: "#2a1d22", height: 0.97, build: 0.94 }];
+  Cast.people.lead_mooch2 = ["Main character, Mooch 2.0", "thinkle", { head: HERO_HEADS.mooch2, height: 1, build: 1.02 }];
   var V2 = {
     niko: { hair: "fade", stubble: true },
     ines: { hair: "bob", lashes: true, freckles: true },

@@ -23,6 +23,7 @@ function hairBack(g, o, H) {
   if (k === 'mop' || k === 'curls') { const set = k === 'mop' ? MOP : CURLS; for (const [x, y, r] of set) O(g, x, y, r + 1.6, r + 1.6, INK); for (const [x, y, r] of set) O(g, x, y, r, r, H); }
   if (k === 'bob') P(g, 'M -60 34 C -70 -44 -40 -80 0 -80 C 40 -80 70 -44 60 34 Q 52 44 40 36 L 40 0 L -40 0 L -40 36 Q -52 44 -60 34 Z', H);
   if (k === 'long') P(g, 'M -62 96 C -74 -44 -42 -82 0 -82 C 42 -82 74 -44 62 96 Q 40 106 30 90 L 30 0 L -30 0 L -30 90 Q -40 106 -62 96 Z', H);
+  if (k === 'swoop') P(g, 'M -60 2 C -70 -66 -24 -96 8 -94 C 52 -92 72 -60 60 2 Q 56 14 50 6 L -52 6 Q -56 14 -60 2 Z', H);
   if (k === 'bun') { O(g, 0, -80, 23, 21, H, 2.5); P(g, 'M -12 -86 q 12 -8 24 0', null, 2, mix(H, '#ffffff', 0.3)); }
 }
 function hairFront(g, o, H, HL) {
@@ -36,17 +37,22 @@ function hairFront(g, o, H, HL) {
   if (k === 'crop' || k === 'bun') { const d = 'M -53 -14 C -57 -58 -32 -76 0 -76 C 32 -76 57 -58 53 -14 C 44 -36 24 -46 0 -46 C -24 -46 -44 -36 -53 -14 Z'; P(g, d, H); P(g, 'M -28 -62 q 10 -6 20 -4 M 8 -66 q 12 -2 20 4', null, 2.2, HL); }
   if (k === 'fade') { const d = 'M -52 -22 C -54 -62 -28 -72 0 -72 C 28 -72 54 -62 52 -22 C 38 -44 -38 -44 -52 -22 Z'; P(g, d, H); P(g, 'M -46 -30 l 4 6 M 46 -30 l -4 6 M -20 -60 q 20 -6 40 0', null, 2, HL); }
   if (k === 'wave') { const d = 'M -54 -12 C -60 -64 -10 -84 30 -72 C 56 -64 60 -36 54 -14 C 48 -36 32 -42 14 -38 C 0 -52 -30 -48 -54 -12 Z'; P(g, d, H); P(g, 'M -30 -56 C -12 -72 20 -74 38 -60', null, 2.4, HL); }
+  if (k === 'swoop') {
+    P(g, 'M -14 -88 L -10 -108 L 2 -90 Z M 6 -92 L 22 -110 L 22 -88 Z M 26 -86 L 44 -98 L 38 -80 Z', H);              // spiky crown tufts
+    const d = 'M -56 -6 C -62 -54 -40 -88 -2 -92 C 36 -96 64 -70 58 -16 L 50 -40 L 46 -24 L 36 -44 L 26 -32 L 16 -50 L 4 -38 L -8 -52 L -20 -40 L -30 -50 L -40 -34 L -48 -42 Z';
+    P(g, d, H); P(g, 'M -40 -66 C -20 -82 10 -84 34 -72 M -30 -52 C -14 -64 8 -66 26 -58 M 12 -88 q 8 -6 12 -14', null, 2.4, HL);
+  }
   if (k === 'bob' || k === 'long') { const d = 'M -54 -8 C -58 -62 -22 -80 0 -80 C 32 -80 58 -60 54 -8 C 46 -30 32 -42 14 -40 Q 4 -30 -6 -42 C -24 -42 -44 -30 -54 -8 Z'; P(g, d, H); P(g, 'M -30 -62 C -14 -74 16 -74 34 -60', null, 2.4, HL); }
 }
 function eye(g, c, o, x, open, side) {
-  if (x === null) return; const e = c.e, k = blinkK(c), r = 12.5, op = cl(open, 0, 1.5) * k, h = r * 1.08 * Math.min(1.3, op), y = -6;
+  if (x === null) return; const e = c.e, k = blinkK(c), r = o.eyeR || 12.5, op = cl(open, 0, 1.5) * k, h = r * 1.08 * Math.min(1.3, op), y = -6;
   if (h < 2.6) { P(g, `M ${x - r} ${y + 1} Q ${x} ${e.curve > 0.15 ? y - 9 : y + 6} ${x + r} ${y + 1}`, null, 3.4); return; }
   const d = `M ${x - r} ${y} a ${r} ${h} 0 1 0 ${2 * r} 0 a ${r} ${h} 0 1 0 ${-2 * r} 0 Z`;
   P(g, d, '#fffdf7', 0);
   clip(g, d, () => {
-    const px = x + e.lookX * r * 0.42, py = y + e.lookY * h * 0.35 + 1, pr = op > 1.25 ? 4.4 : 6.6;
+    const px = x + e.lookX * r * 0.42, py = y + e.lookY * h * 0.35 + 1, pr = (op > 1.25 ? 4.4 : 6.6) * (o.iris2 || 1);
     O(g, px, py, pr, pr * 1.06, o.iris || '#6a3a1c'); O(g, px, py, pr * 0.58, pr * 0.62, '#110a08');
-    O(g, px + 2.4, py - 2.8, 2.1, 2.1, '#fff'); O(g, px - 2.2, py + 2.6, 1, 1, '#fff');
+    O(g, px + 2.4 * (o.iris2 || 1), py - 2.8 * (o.iris2 || 1), 2.1 * (o.iris2 || 1), 2.1 * (o.iris2 || 1), '#fff'); O(g, px - 2.2, py + 2.6, 1, 1, '#fff');
     const lid = Math.max(0, 1 - open) * h * 1.25;
     if (lid > 0.5) { g.fillStyle = c.skin; g.fillRect(x - r - 2, y - h - 2, 2 * r + 4, lid + 2); P(g, `M ${x - r - 1} ${y - h + lid} L ${x + r + 1} ${y - h + lid}`, null, 3.2); }
     if (e.lowerLid) { const yl = y + h - e.lowerLid * h * 0.8; g.fillStyle = c.skin; g.fillRect(x - r - 2, yl, 2 * r + 4, h + 4); P(g, `M ${x - r} ${yl} Q ${x} ${yl - 3} ${x + r} ${yl}`, null, 2); }
@@ -56,11 +62,11 @@ function eye(g, c, o, x, open, side) {
   if (o.lashes) for (const i of [0, 1]) P(g, `M ${x + side * (r - 2 + i * 1)} ${y - h * (0.55 - i * 0.35)} l ${side * 6} ${-4 + i * 2}`, null, 2.4);
   if (o.aged) P(g, `M ${x - r * 0.7} ${y + h + 4} Q ${x} ${y + h + 7} ${x + r * 0.7} ${y + h + 4}`, null, 1.4, '#b07a5e');
 }
-function brows(g, c, eyes, H) {
+function brows(g, c, eyes, H, th = 1) {
   const e = c.e;
   eyes.forEach((x, i) => {
     if (x === null) return; const side = i ? 1 : -1, ang = i ? e.browR : e.browL, up = i ? e.browYR : e.browYL, y = -28 + up * 52, s = ang * 26;
-    P(g, `M ${x - 13 * side} ${y + s * 0.5 * side + 2} Q ${x} ${y - 6} ${x + 13 * side} ${y - s * 0.5 * side - 1} L ${x + 12 * side} ${y - s * 0.5 * side + 4} Q ${x} ${y} ${x - 13 * side} ${y + s * 0.5 * side + 6} Z`, H, 1.6, H);
+    P(g, `M ${x - 13 * side} ${y + s * 0.5 * side + 2} Q ${x} ${y - 6} ${x + 13 * side} ${y - s * 0.5 * side - 1} L ${x + 12 * side} ${y - s * 0.5 * side + 4 * th} Q ${x} ${y - 6 + 6 * th} ${x - 13 * side} ${y + s * 0.5 * side + 2 + 4 * th} Z`, H, 1.6, H);
   });
 }
 function mouth(g, c, mx, y) {
@@ -115,18 +121,21 @@ export function toonHead(o = {}) {
     if (o.stubble) { g.save(); g.globalAlpha *= 0.22; P(g, `M -34 30 Q 0 66 34 30 Q 30 52 0 56 Q -30 52 -34 30 Z`, mix(H, c.skin, 0.2), 0); g.restore(); }
     cheeks(g, c, o, eyes);
     eye(g, c, o, eyes[0], c.e.eyeL, -1); eye(g, c, o, eyes[1], c.e.eyeR, 1);
-    brows(g, c, eyes, H);
     const nose = mix(c.skin, '#c86a4a', 0.22);
-    O(g, mx + (pr ? 12 : 0), 11, 7.5, 6, nose, 2.2); O(g, mx + (pr ? 10 : -2), 9, 2.2, 1.6, 'rgba(255,255,255,.55)');
+    const ns = o.nose || 1; O(g, mx + (pr ? 12 : 0), 12, 7.5 * ns, 6 * ns, nose, 2.2 * Math.sqrt(ns)); O(g, mx + (pr ? 10 : -2), 10, 2.2 * ns, 1.6 * ns, 'rgba(255,255,255,.55)');
     if (o.aged) for (const sd of [-1, 1]) P(g, `M ${mx + sd * 22} 22 q ${sd * 4} 8 ${sd * 1} 16`, null, 1.5, '#b07a5e');
-    mouth(g, c, mx, o.moustache ? 40 : 34);
+    mouth(g, c, mx, o.moustache ? 40 : o.mouthY || 34);
     if (o.moustache) moustache(g, c, mx, H, HL, o.moustache);
     if (o.glasses) glasses(g, c, eyes);
     g.save(); g.translate(pr ? 6 : c.shift * 0.35, 0); hairFront(g, o, H, HL); g.restore();
+    brows(g, c, eyes, H, o.browTh || 1);   // brows sit ON the hair so fringes never hide the acting
     g.restore();
   };
 }
 
-// the hero: MOOCH 2.0
+// the hero (2026-11-30, user: "hero should be young face, completely revamp"): THE KID-NEXT-DOOR, early 20s, no facial hair,
+// big eyes, tiny nose, spiky swept fringe with crown tufts. mooch2 stays available as lead_mooch2.
+export const young = toonHead({ hair: 'swoop', hairCol: '#2a1d22', eyeR: 14.5, iris2: 1.25, browTh: 0.7, nose: 0.7, mouthY: 31, iris: '#4a2a14' });
+// MOOCH 2.0 (previous revamp)
 export const mooch2 = toonHead({ hair: 'mop', hairCol: '#2b1b1c', cowlick: true, moustache: 'curl', freckles: true });
-export const HERO_HEADS = { mooch2 };
+export const HERO_HEADS = { mooch2, young };

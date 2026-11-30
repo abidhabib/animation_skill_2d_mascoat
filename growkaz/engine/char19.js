@@ -31,7 +31,9 @@ for (const [k, face] of Object.entries(COOL_FACES)) Cast.people['om_' + k] = ['O
 
 // REVAMPED Thinkle hero (2026-11-30): MOOCH 2.0 head + signature outfit (teal bomber over a mustard tee). cast.c19 = ['lead_v2', 'thinkle']
 Cast.outfits.thinkle = ['Teal bomber', 'jacket', '#2f8f8a', '#33384a', '#f2b33a'];
-Cast.people.lead_v2 = ['Main character v2 (Mooch 2.0)', 'thinkle', { head: HERO_HEADS.mooch2, height: 1, build: 1.02 }];
+Cast.outfits.fresh = ['Coral bomber', 'jacket', '#e2583e', '#3c5a88', '#f6f1e6'];   // young hero: coral bomber, white tee, blue jeans
+Cast.people.lead_v2 = ['Main character v3 (young)', 'fresh', { head: HERO_HEADS.young, skin: '#f7d2b4', shade: '#d9a585', hair: '#2a1d22', height: 0.97, build: 0.94 }];
+Cast.people.lead_mooch2 = ['Main character, Mooch 2.0', 'thinkle', { head: HERO_HEADS.mooch2, height: 1, build: 1.02 }];
 
 // UPGRADED cast (2026-11-30): every person also exists as '<id>_v2' with the new round toon head (same skin, hair colour, build, outfit).
 const V2 = { niko: { hair: 'fade', stubble: true }, ines: { hair: 'bob', lashes: true, freckles: true }, tess: { hair: 'bun', lashes: true, glasses: true },

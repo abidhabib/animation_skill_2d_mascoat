@@ -19,3 +19,8 @@ All heads now share the new round toon style (`growkaz/engine/heroheads.js`, `to
 - Every person has an upgraded twin `<id>_v2`: kid, mom, dad, sam, mia, youngdad, niko, ines, tess, omar, mara, leon, june, ivo, alma (same skin, hair colour, build, outfit). Sheet: `docs/CAST_V2.png`.
 - SVG kit: `T.c19Play(tl, id, { who:'mom_v2', outfit:'cardigan', ... })`. GrowKaz engine: `cast: up2(MOM)` (`up2` from `/engine/toon2d.js`), hero `HERO_V2`.
 - Old ids are unchanged, so videos already in progress keep their look.
+
+## Hero v3: YOUNG face, full revamp (2026-11-30, replaces Mooch 2.0 as `lead_v2`)
+Early-20s hero, no facial hair: round face, big glossy eyes, tiny nose, spiky swept fringe with crown tufts, coral bomber over a white tee, blue jeans. Sheet: `docs/HERO_V2.png`.
+- `['lead_v2','fresh']` (SVG kit `who:'lead_v2', outfit:'fresh'`; engine `HERO_V2`). Mooch 2.0 is kept as `['lead_mooch2','thinkle']`.
+- All heads now draw the eyebrows on top of the hair, so fringes never hide the acting.
