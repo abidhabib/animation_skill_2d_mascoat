@@ -1,5 +1,5 @@
 // V07 Short 1 (9:16): hook -> the creature -> six words (open loop) -> "full video on the channel". No other CTA.
-// Cozy captions (cream paper card, honey marker on the spoken word). Voice = takes from the long video.
+// Punch captions (user reference). Voice = takes from the long video.
 import { E, registerShot as reg, ease, prog, clamp, lerp, rr, seg, circle, alpha, text, rng } from '/engine/core.js';
 import { drawToon, bigToonFace, HERO } from '/engine/toon2d.js';
 import { hook, POP } from '/engine/popups.js';
@@ -9,26 +9,26 @@ import { popIn, card, arm, pencil, phone, drawing } from '/engine/v07b.js';
 import { badge, sunburst, YELLOW, YELLOW_HI, YELLOW_LO } from '/engine/thinkle.js';
 
 const crit = (g, x, y, s, t, o = {}) => creature(g, x, y, s, t, { glow: false, ...o });
-// ---------- cozy captions ----------
-function cozy(g, gt) {
+// ---------- punch captions (user's reference 2026-12-01): uppercase white, thick ink + hard shadow, spoken word on a tilted red-orange block ----------
+function punch(g, gt) {
   const ws = E.words; let i = -1; for (let k = ws.length - 1; k >= 0; k--) if (gt >= ws[k].start - 0.04) { if (gt <= ws[k].end + 0.35) i = k; break; } if (i < 0) return;
   const ends = (k) => /[.?!,]$/.test(ws[k].word); let st = 0, grp = [];
-  for (let k = 0; k <= i;) { st = k; grp = []; let chars = 0; while (k < ws.length) { const w = ws[k].word; if (grp.length && (grp.length >= 3 || chars + w.length > 17)) break; grp.push(k); chars += w.length + 1; if (ends(k++)) break; if (ws[k] && ws[k].start - ws[k - 1].end > 0.3) break; } }
-  let size = 82; g.save(); g.font = `900 ${size}px "Nunito"`;
-  const strs = grp.map((k) => ws[k].word.replace(/[.,]$/, '')), measure = () => strs.map((s) => g.measureText(s).width);
-  let wd = measure(); const gap = () => size * 0.3; let tot = wd.reduce((a, b) => a + b, 0) + gap() * (strs.length - 1);
-  if (tot > 860) { size *= 860 / tot; g.font = `900 ${size}px "Nunito"`; wd = measure(); tot = wd.reduce((a, b) => a + b, 0) + gap() * (strs.length - 1); }
-  const q = gt - ws[st].start, born = ease.outBack(prog(q, -0.04, 0.16));
-  g.translate(540, 1425); g.rotate(grp[0] % 2 ? 0.012 : -0.012); g.scale(0.9 + 0.1 * born, 0.9 + 0.1 * born);
-  g.shadowColor = 'rgba(30,10,20,.35)'; g.shadowBlur = 30 * E.PX; g.shadowOffsetY = 12 * E.PX; rr(g, -tot / 2 - 48, -82, tot + 96, 164, 70); g.fillStyle = '#fff6e6'; g.fill(); g.shadowColor = 'transparent';
-  g.lineWidth = 6; g.strokeStyle = '#3a2030'; rr(g, -tot / 2 - 48, -82, tot + 96, 164, 70); g.stroke();
-  let x = -tot / 2; strs.forEach((s, j) => { const k = grp[j], cur = k === i;
-    if (cur) { const p = ease.out(prog(gt, ws[k].start - 0.04, ws[k].start + 0.12)); rr(g, x - 14, -52, (wd[j] + 28) * (0.35 + 0.65 * p), 106, 42); g.fillStyle = '#ffcf52'; g.fill(); }
-    g.save(); g.translate(x + wd[j] / 2, cur ? -4 : 0); g.font = `900 ${size}px "Nunito"`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = cur ? '#2a1220' : '#4a3040'; g.fillText(s, 0, 4); g.restore(); x += wd[j] + gap(); });
+  for (let k = 0; k <= i;) { st = k; grp = []; let chars = 0; while (k < ws.length) { const w = ws[k].word; if (grp.length && (grp.length >= 3 || chars + w.length > 15)) break; grp.push(k); chars += w.length + 1; if (ends(k++)) break; if (ws[k] && ws[k].start - ws[k - 1].end > 0.3) break; } }
+  const strs = grp.map((k) => ws[k].word.replace(/[.,]$/, '').toUpperCase()); let size = 96, wd, gap, tot; g.save();
+  const lay = () => { g.font = `900 ${size}px "Nunito"`; wd = strs.map((v) => g.measureText(v).width); gap = size * 0.5; tot = wd.reduce((a, b) => a + b, 0) + gap * (strs.length - 1); };
+  lay(); if (tot > 900) { size *= 900 / tot; lay(); }
+  const born = ease.outBack(prog(gt - ws[st].start, -0.04, 0.16)); g.translate(540, 1425); g.scale(0.86 + 0.14 * born, 0.86 + 0.14 * born);
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.lineJoin = 'round';
+  let x = -tot / 2; strs.forEach((v, j) => { const k = grp[j], cur = k === i, cx = x + wd[j] / 2; g.save(); g.translate(cx, 0); g.font = `900 ${size}px "Nunito"`;
+    if (cur) { const p = ease.outBack(prog(gt, ws[k].start - 0.04, ws[k].start + 0.14)); g.rotate(-0.035); g.scale(0.88 + 0.12 * p, 0.88 + 0.12 * p); const hw = wd[j] / 2 + 24, hh = size * 0.66;
+      poly(g, [[-hw + 6, -hh + 12], [hw + 10, -hh + 4], [hw + 4, hh + 8], [-hw + 2, hh + 16]], '#1c1020', 0); poly(g, [[-hw, -hh + 4], [hw + 4, -hh - 4], [hw - 2, hh], [-hw - 4, hh + 8]], '#ff4f22', 7);
+      g.lineWidth = size * 0.1; g.strokeStyle = '#1c1020'; g.strokeText(v, 0, 5); g.fillStyle = '#ffffff'; g.fillText(v, 0, 5); }
+    else { g.lineWidth = size * 0.24; g.strokeStyle = '#1c1020'; g.strokeText(v, 5, 13); g.strokeText(v, 0, 4); g.fillStyle = '#ffffff'; g.fillText(v, 0, 4); }
+    g.restore(); x += wd[j] + gap; });
   g.restore();
 }
 // shot registration: scene + hook on the first seconds + captions
-const R = (id, draw, o = {}) => reg(id, { draw(g, t, info) { draw(g, t, info); const gt = info.shot.start + t; if (o.caption !== false) cozy(g, gt); if (gt < 3.1) hook(g, gt, ['SOMETHING IS', 'WATCHING YOU'], { keys: ['WATCHING', 'YOU'], colors: ['#ffcf52', '#ff7a52'], out: 2.75, y: 0.15, size: 124 }); } });
+const R = (id, draw, o = {}) => reg(id, { draw(g, t, info) { draw(g, t, info); const gt = info.shot.start + t; if (o.caption !== false) punch(g, gt); if (gt < 3.1) hook(g, gt, ['SOMETHING IS', 'WATCHING YOU'], { keys: ['WATCHING', 'YOU'], colors: ['#ffcf52', '#ff7a52'], out: 2.75, y: 0.15, size: 124 }); } });
 // vertical backdrop: soft diagonal wash, slow bands, drifting dots
 const PAL = { navy: ['#0b1a44', '#173a74', '#2a76b8'], plum: ['#2a0c4c', '#6a2088', '#c8468c'], teal: ['#05323e', '#0b6c74', '#22b290'], sunset: ['#2a1660', '#a8307c', '#ff7a3c', '#ffd25a'], indigo: ['#12164e', '#2e2c94', '#7442b0'], crimson: ['#340c34', '#97204c', '#f2663c'] };
 function back(g, t, name) { const c = PAL[name]; const gr = g.createLinearGradient(0, 0, 300, 1920); c.forEach((v, i) => gr.addColorStop(i / (c.length - 1), v)); g.fillStyle = gr; g.fillRect(-1080, -1920, 3240, 5760);
