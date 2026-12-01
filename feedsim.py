@@ -1,5 +1,5 @@
 """feedsim.py: private "how will my thumbnail look in a feed" mock-up page.
-  python3 "_Studio Kit/feedsim.py" "<video folder>" videos.json "Our title" [duration]
+  python3 "_Studio Kit/feedsim.py" "<video folder>" videos.json "Our title" [duration] [best thumbnail letter]
 videos.json = [[videoId, views, age, duration], ...] collected from search results. Titles and channel names come from the public
 oEmbed endpoint; thumbnails are loaded live from i.ytimg.com when the page opens (nothing of theirs is saved here).
 Writes <video folder>/thumbnails/preview/feed.html. Local preview only: do not publish or share it."""
@@ -7,6 +7,7 @@ import glob, json, os, sys, urllib.parse, urllib.request
 
 folder, data, title = sys.argv[1], sys.argv[2], sys.argv[3]
 dur = sys.argv[4] if len(sys.argv) > 4 else "10:12"
+best = (sys.argv[5] if len(sys.argv) > 5 else "") + " "   # shown first (default) in the page
 items = []
 for vid, views, age, d in json.load(open(data, encoding="utf-8")):
     try:
@@ -20,7 +21,8 @@ ours = []
 for f in sorted(glob.glob(os.path.join(T, "* 1280x720.jpg"))):
     n = os.path.basename(f).split("Thumbnail ", 1)[1].replace(" 1280x720.jpg", "")
     ours.append({"n": n, "src": "../" + urllib.parse.quote(os.path.basename(f))})
-ours.sort(key=lambda o: (not o["n"].startswith("J "), o["n"]))
+ours.sort(key=lambda o: (not o["n"].startswith(best), o["n"]))
+if best.strip() and ours: ours[0]["n"] += "  [BEST]"
 logo = "../../../" + urllib.parse.quote("Channel Branding/Thinkle/Thinkle Show Logo (yellow) 800x800.png")
 html = """<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Feed preview (mock-up)</title>
 <style>
