@@ -1,0 +1,22 @@
+{
+ "title": "V07 Short 1",
+ "aspect": "9:16",
+ "resolution": "2160p",
+ "fps": 30,
+ "style": "clean4k",
+ "voiceover": "input/voiceover.wav",
+ "duration": 42.5,
+ "captions": false,
+ "bars": "none",
+ "fadeIn": 0,
+ "fadeOut": 0.25,
+ "music": {
+  "enabled": true,
+  "gainDb": -22
+ },
+ "sfx": {
+  "enabled": true,
+  "gainDb": -6
+ },
+ "loudness": -14
+}
