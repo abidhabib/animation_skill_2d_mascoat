@@ -34,6 +34,7 @@ export function creature(g, x, y, s, t, o = {}) {
     g.beginPath(); g.arc(ex, ey, r, 0, 7); g.fillStyle = '#fff6e4'; g.fill(); stroke(6);
     circle(g, ex + lx * r * 0.45, ey + ly * r * 0.45, r * 0.48, INK); circle(g, ex + lx * r * 0.45 - r * 0.16, ey + ly * r * 0.45 - r * 0.18, r * 0.16, '#ffffff');
   }
+  if (o.brows) for (const d of [-1, 1]) { const w = d < 0 ? 1.1 : 1; seg(g, [[d * 72, -158 - w * 2], [d * 42, -146], [d * 12, -128]], 13, INK); }   // o.brows: angry, for threats
   // mouth
   if (mood === 'hungry') { g.beginPath(); g.moveTo(-34, -58); g.quadraticCurveTo(0, -10, 34, -58); g.closePath(); g.fillStyle = '#5a1220'; g.fill(); stroke(6); for (const d of [-1, 1]) { g.beginPath(); g.moveTo(d * 24, -56); g.lineTo(d * 17, -40); g.lineTo(d * 10, -54); g.closePath(); g.fillStyle = '#fff6e4'; g.fill(); } }
   else seg(g, [[-17, -52], [-6, -46], [6, -46], [17, -52]], 7, INK);

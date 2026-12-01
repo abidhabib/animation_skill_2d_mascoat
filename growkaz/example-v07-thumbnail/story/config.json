@@ -1,0 +1,13 @@
+{
+ "title": "V07 thumbs",
+ "aspect": "16:9",
+ "resolution": "2160p",
+ "fps": 30,
+ "style": "clean4k",
+ "duration": 3,
+ "captions": false,
+ "bars": "none",
+ "fadeIn": 0,
+ "fadeOut": 0,
+ "voiceover": "input/voiceover.wav"
+}
