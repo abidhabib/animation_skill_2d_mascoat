@@ -1,6 +1,6 @@
 {
  "title": "V07 thumbs",
- "duration": 3,
+ "duration": 6,
  "shots": [
   {
    "id": "tA",
@@ -24,6 +24,33 @@
    "id": "tC",
    "start": 2,
    "end": 3,
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "tD",
+   "start": 3,
+   "end": 4,
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "tE",
+   "start": 4,
+   "end": 5,
+   "bars": null,
+   "in": {
+    "type": "cut"
+   }
+  },
+  {
+   "id": "tF",
+   "start": 5,
+   "end": 6,
    "bars": null,
    "in": {
     "type": "cut"
