@@ -38,6 +38,13 @@ export const STYLES = {
     grade: { contrast: 1.02, sat: 1.05, lift: [0.0, 0.0, 0.0], gamma: [1.0, 1.0, 1.0], gain: [1.0, 1.0, 1.0], vignette: 0.0, grain: 0.012, bloom: 0.08 },
     moods: {},
   },
+  clean4k: {
+    name: 'Clean Daylight 4K', desc: 'Same look as clean, graded by the GPU (canvas filter) instead of a per-pixel pass, so 4K renders much faster.',
+    ink: '#1b1424', inkFar: '#3a3048', feature: '#fff4e6', rimWidth: 3,
+    ui: { ...UI },
+    grade: { contrast: 1.0, sat: 1.0, lift: [0.0, 0.0, 0.0], gamma: [1.0, 1.0, 1.0], gain: [1.0, 1.0, 1.0], filter: 'contrast(1.02) saturate(1.05)', vignette: 0.0, grain: 0.012, bloom: 0.08 },
+    moods: {},
+  },
   cozy: {
     name: 'Cozy Studio', desc: "The user's channel look (2026-11-21): near-natural colours, a gentle warm cast, soft contrast, light vignette and grain.",
     ink: '#1b1424', inkFar: '#3a3048', feature: '#fff4e6', rimWidth: 3,
