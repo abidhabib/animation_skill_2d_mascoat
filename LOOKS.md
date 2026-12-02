@@ -28,3 +28,6 @@ Captions: top third with white box, yellow outline without box, speech bubble ne
 Need another place? Add it to `places.js` once, add a gallery frame, list it here.
 
 Pop-ups and captions: also note the pop-up trio and caption style per video (see `DESIGN_TASTE.md`). Used so far: generic capsule counter + dark pill (retired).
+
+## V09 Buffett Fortune (Ordinary Mind, 2026-12-02)
+Palette warm paper + deep navy + ONE gold; daylight; style clean. Device: share-block stack + countdown calendar. Opening: number counting beside a growing tower. Real footage inside a framed screen (2011 White House). No captions; designed cards and boards. Places: panelled room, mailbox street, planted field, vault.
