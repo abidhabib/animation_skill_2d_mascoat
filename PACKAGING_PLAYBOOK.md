@@ -1,16 +1,17 @@
 # Packaging playbook (title, thumbnail, hook, retention)
 
+RULES and measured patterns only. No story content lives here: premises, past topics and idea lists are in `IDEAS_BACKLOG.md`, which script writing does not read. Never reuse past premises, lines or twists in a new script.
+
 Evidence is thin (a handful of reference thumbnails and one script). Treat these as patterns to TEST, not guarantees.
 Measure in YouTube Studio: click-through rate (title + thumbnail) and average view duration (script). Change one thing at a time.
 
 ## The genre (works without the words "What If")
 Hypothetical premise + a rule that repeats and grows ("every day") + a catch/cost + step-by-step escalation (Day 1 -> Day 30) + the viewer is "you".
-Titles: **DECISION 2026-11-19 (user): the channel uses "What If You Could ..." as the default title style** (reference set 4: the winning channels do the same, and non-"What If" titles mostly landed lower). Only use a no-"What If" title when the user asks, or when a number/twist title ("Day 26 Broke Me") clearly beats it; still follow the channel's own CTR in YouTube Studio. Keep one consistent series look (same mascot, palette, thumbnail text placement, title grammar) so the channel is recognisable.
-**Current topic (Video 2, user's choice 2026-11-19, length 9-9:50 min): "What If You Could See How Much Everyone Trusts You?"** Trust number floats over every head (use the `thumb`/badge number style); hero walks street, office, family dinner, crowd; payoff = the friend's number is lower than expected and a parent's is 100. New attribute (trust) of the proven "see everyone's [attribute]" template, not a reword of the IQ video. Backups: "What If Every Lie You Told Showed as a Number?", "What If You Could Rewind 10 Seconds, 10 Times?". The older draft "You Age 1 Year Every Day" is parked for later.
+Titles: **DECISION 2026-11-19 (user): the channel uses "What If You Could ..." as the default title style** (reference set 4: the winning channels do the same, and non-"What If" titles mostly landed lower). Only use a no-"What If" title when the user asks, or when a number/twist title clearly beats it; still follow the channel's own CTR in YouTube Studio. Keep one consistent series look (same mascot, palette, thumbnail text placement, title grammar) so the channel is recognisable.
 
 ## Title formulas (under ~60 characters; title says the rule, thumbnail shows the result)
 number + rule - you are the character - day count - the catch - forbidden/secret - contrast - question without "what if" - bold claim then proof - timeline.
-Examples: "You Lose 1 Year of Age Every Day. Day 30 Was Brutal" / "30 Days. 30 Years Older. Here's What Happened" / "Every Lie You Tell Shows as a Number Above Your Head".
+Shapes (fill with the NEW premise): "[Rule]. Day [N] Was [Result]" / "[N] Days. [Big change]. Here's What Happened" / "Every [action] [visible consequence]".
 
 ## Thumbnail
 Hero mascot big bottom-left (~40% of frame), one clear emotion, 2-4 giant words top (white + one yellow word, heavy dark outline), escalation panels (Day 1 / 7 / 15 / 30, hero ages with `age` option), dark character on bright neon gradient, one helper (red arrow, tag, duration badge). Never repeat the title words.
@@ -29,7 +30,7 @@ Show the power or the problem BEFORE explaining it. Two quick demonstrations, th
 8 words or fewer per line, only at turning points (a reaction, an accusation, an offer), roughly one every 30-45 s, never a conversation. About 10% of all words at most. Voices: see VOICES.md (4 voices are enough).
 
 ## Ending
-Pay off the twist, then a sequel hook ("Three days later, a black car stops outside...") and one comment question tied to the story. Subscribe ask only after the payoff.
+Pay off the twist, then a sequel hook (a new threat or question that starts right after the ending) and one comment question tied to the story. Subscribe ask only after the payoff.
 
 ## Testing plan
 3-5 videos with the same structure and different premises. Compare CTR and average view duration. Keep what wins, drop what loses. Re-test titles with Studio "Test & compare" when available.
@@ -49,13 +50,13 @@ Rules seen:
 Cautions: some of these thumbnails use a real person's face, a branded drink and a famous superhero suit. Do not copy likenesses, brands or other creators' characters; use original equivalents.
 
 ## Shorts rule (user, 2026-11-19): every long video gets one companion Short
-40-50 s, 9:16 (1080x1920), ~100-120 words. Hook in the first second (a number or a visual, no intro), ONE idea, at most one 8-word character line, an open loop that only the long video closes (cliffhanger line, then "full story on my channel"), last frame loops back to the first, title = the long video's premise + `#shorts`, burned-in 1-3 word captions (watched muted), link the long video in YouTube Studio's related-video field, publish the long video first. Example: `Short - Trust Numbers.md` next to `Script - Trust Numbers.md`. Patterns to test; compare the Short's "viewed vs swiped away" and how many views flow to the long video. Kit gap: the kit renders 16:9 only, a 9:16 portrait mode still has to be added once (centre crop is the stop-gap).
+40-50 s, 9:16 (1080x1920), ~100-120 words. Hook in the first second (a number or a visual, no intro), ONE idea, at most one 8-word character line, an open loop that only the long video closes (cliffhanger line, then "full story on my channel"), last frame loops back to the first, title = the long video's premise + `#shorts`, burned-in 1-3 word captions (watched muted), link the long video in YouTube Studio's related-video field, publish the long video first. Patterns to test; compare the Short's "viewed vs swiped away" and how many views flow to the long video. Kit gap: the kit renders 16:9 only, a 9:16 portrait mode still has to be added once (centre crop is the stop-gap).
 
 ## Long-form blueprint: 11-13 minute videos (user's target length, 2026-11-19)
 Patterns to TEST, not guarantees. Narration about 1,200-1,500 words (the reference scripts run ~100 words/min including silence); about 22-26 clips of ~30 s each in the project workflow.
 | Position | Job | Device |
 |---|---|---|
-| 0:00-0:40 | Hook | Strong first frame, a concrete moment (no "welcome back"), show the power/problem twice, plant ONE open loop ("by Day 26 you'll cry") |
+| 0:00-0:40 | Hook | Strong first frame, a concrete moment (no "welcome back"), show the power/problem twice, plant ONE open loop (a specific future moment the viewer will wait for) |
 | ~0:40 | Promise + premise | Say the rule in 3 lines, state what the viewer will get and roughly when |
 | 1:00-3:30 | Fun/Setup | Quick wins with a punch word each, numbers on every beat, a viewer question near 2:00, re-hook line before the section ends |
 | 3:30-6:00 | Escalation | Bigger stage each step, a side-character touch (<= 8 words) about every 45 s, micro-cliffhanger at the end of each step |
@@ -82,4 +83,3 @@ Sample caveats: videos are 2 days to 1 month old (new ones have had less time), 
 6. Length is not the limiter: top videos run 6:47-10:48 and 13-18 min both appear in the top ten. The user's 11-13 min target is fine.
 7. Numbers help ("10x", "500 IQ", "10 Seconds", "Day 1 / Day 28") but the premise matters more than the number.
 8. Sensitive premises ("days people have left", "Antichrist", dating/partner counts) may limit advertisers; check before using.
-New premise ideas in the winning pattern (not copied): "What If You Could See How Much Everyone Trusts You?", "...See Who Will Betray You?", "...See How Long Each Friendship Will Last?", "What If Every Lie You Told Showed as a Number?", "Every Day You Age 1 Year. Day 26 Broke Me" (user's own).

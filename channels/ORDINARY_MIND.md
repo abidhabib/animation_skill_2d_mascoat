@@ -37,3 +37,5 @@ Narrator **facty! fact attack adventures** `f8fb3d11726f44849b9ebc07f499abe6`, 1
 
 ## Shorts
 Follow `../SHORTS_PLAYBOOK.md` and run `growkaz/shortcheck.py`.
+
+- **Ordinary Mind look (user approved 2026-12-03): MIXED style** = real graded photos + calm drawn places with moving objects that carry the meaning; no cartoon people. Copy `growkaz/examples/mixed-style-v09-clip08.js`.
