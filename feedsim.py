@@ -21,7 +21,7 @@ ours = []
 for f in sorted(glob.glob(os.path.join(T, "* 1280x720.jpg"))):
     n = os.path.basename(f).split("Thumbnail ", 1)[1].replace(" 1280x720.jpg", "")
     ours.append({"n": n, "src": "../" + urllib.parse.quote(os.path.basename(f))})
-ours.sort(key=lambda o: (not o["n"].startswith(best), o["n"]))
+ours.sort(key=lambda o: (not (o["n"] + " ").startswith(best), o["n"]))
 if best.strip() and ours: ours[0]["n"] += "  [BEST]"
 logo = "../../../" + urllib.parse.quote("Channel Branding/Thinkle/Thinkle Show Logo (yellow) 800x800.png")
 html = """<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Feed preview (mock-up)</title>
