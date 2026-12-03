@@ -1,0 +1,38 @@
+// collage2d.js: 2D editorial collage look (V09, user 2026-12-03): real photo cut-outs + drawn places, sliding layers, paper grain.
+// Text only through fit(). Photos from project/media via photo()/clip().
+import { E, registerShot, clamp, lerp, rng, noise } from '/engine/core.js';
+import { fit, smooth, outC, wAt, photo, clip, cover } from '/engine/cine3d.js';
+export { E, registerShot, clamp, lerp, rng, noise, fit, smooth, outC, wAt, photo, clip, cover };
+export const PI = Math.PI;
+// ---------- helpers ----------
+export const grain = (() => { const c = document.createElement('canvas'); c.width = 960; c.height = 540; const g = c.getContext('2d'), r = rng(7); for (let i = 0; i < 26000; i++) { const v = r() < 0.5 ? 0 : 255; g.fillStyle = `rgba(${v},${v},${v},${r() * 0.055})`; g.fillRect(r() * 960, r() * 540, 1 + r() * 2, 1 + r() * 2); } return c; })();
+export const reg = (id, draw) => registerShot(id, { draw(g, t, info) { draw(g, t, info); g.drawImage(grain, 0, 0, 1920, 1080); } });
+export const LG = (g, x0, y0, x1, y1, ...s) => { const q = g.createLinearGradient(x0, y0, x1, y1); s.forEach((c, i) => q.addColorStop(i / (s.length - 1), c)); return q; };
+export const R = (g, x, y, w, h, f, r = 0) => { g.fillStyle = f; g.beginPath(); g.roundRect(x, y, w, h, r); g.fill(); };
+export const P = (g, pts, f) => { g.fillStyle = f; g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.fill(); };
+export const C = (g, x, y, r, f) => { g.fillStyle = f; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+export const EL = (g, x, y, a, b, f) => { g.fillStyle = f; g.beginPath(); g.ellipse(x, y, a, b, 0, 0, 7); g.fill(); };
+export const shd = (g, b = 26, y = 14, a = 0.35) => { g.shadowColor = `rgba(20,14,8,${a})`; g.shadowBlur = b; g.shadowOffsetY = y; };
+// one layer of the scene: near layers (d>1) move more than far ones, so the flat picture gets depth
+export const L = (g, c, d, fn) => { g.save(); const z = 1 + (c.z - 1) * d; g.translate(960, 540); g.scale(z, z); g.translate(-960 - c.x * d, -540 - c.y * d); fn(g); g.restore(); };
+export const mv = (t, dur, a, b) => { const k = smooth(t / dur); return { x: lerp(a[0], b[0], k) + noise(t * 0.5, 2) * 3, y: lerp(a[1], b[1], k), z: lerp(a[2], b[2], k) }; };
+export const img = (g, im, cx, cy, w, o = {}) => { const h = w * im.height / im.width; g.save(); g.translate(cx, cy); g.rotate(o.r || 0); if (o.s !== 0) shd(g, o.b || 30, o.y ?? 16, o.s || 0.35); if (o.a != null) g.globalAlpha = o.a; g.drawImage(im, -w / 2, o.base ? -h : -h / 2, w, h); g.restore(); return h; };
+export const wood = (g, x, y, w, h, base, dark, seed = 3) => { R(g, x, y, w, h, base); g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); const r = rng(seed); g.strokeStyle = dark; for (let i = 0; i < h / 5; i++) { g.globalAlpha = 0.05 + r() * 0.14; g.lineWidth = 1 + r() * 2.4; const yy = y + r() * h, a = r() * 5, p = r() * 6; g.beginPath(); for (let q = 0; q <= w; q += 40) g.lineTo(x + q, yy + Math.sin(q / w * 7 + p) * a); g.stroke(); } g.restore(); };
+export const certC = (() => { const c = document.createElement('canvas'); c.width = 1200; c.height = 800; const g = c.getContext('2d'), w = 1200, h = 800; R(g, 0, 0, w, h, '#f7f0dc'); g.strokeStyle = '#2f5d4a'; g.lineWidth = 16; g.strokeRect(44, 44, w - 88, h - 88); g.lineWidth = 3; g.strokeRect(70, 70, w - 140, h - 140); g.globalAlpha = 0.35; g.lineWidth = 1.3; for (let i = 0; i < 46; i++) { g.beginPath(); for (let a = 0; a <= 6.3; a += 0.05) { const r = 150 + 46 * Math.sin(a * 9 + i * 0.14); g.lineTo(w / 2 + Math.cos(a + i * 0.137) * r * 1.5, h * 0.66 + Math.sin(a + i * 0.137) * r * 0.8); } g.stroke(); } g.globalAlpha = 1; fit(g, 'SHARE CERTIFICATE', w / 2, 180, w - 300, 92, '#1d3b30'); fit(g, 'Certificate of ownership', w / 2, 285, w - 400, 52, '#4a4434', { weight: 400 }); g.fillStyle = '#b5362c'; g.beginPath(); for (let i = 0; i < 48; i++) { const a = i / 48 * 6.283, r = i % 2 ? 80 : 70; g.lineTo(w - 250 + Math.cos(a) * r, h - 200 + Math.sin(a) * r); } g.fill(); return c; })();
+export const cloud = (g, x, y, s, a = 0.85) => { g.fillStyle = `rgba(255,255,255,${a})`; g.beginPath(); for (const [p, q, r] of [[-70, 8, 34], [-30, -10, 46], [22, -22, 56], [74, -2, 42], [112, 10, 28]]) { g.moveTo(x + (p + r) * s, y + q * s); g.arc(x + p * s, y + q * s, r * s, 0, PI * 2); } g.roundRect(x - 104 * s, y + 4 * s, 244 * s, 38 * s, 18 * s); g.fill('nonzero'); };
+
+
+export const back = (k) => { k = clamp(k); return k <= 0 ? 0 : 1 + 2.0 * Math.pow(k - 1, 3) + 1.0 * Math.pow(k - 1, 2); };
+export const seen = (g, a, fn) => { if (a <= 0) return; g.save(); g.globalAlpha *= clamp(a); fn(); g.restore(); };
+export const at = (g, x, y, r, s, fn) => { if (s <= 0) return; g.save(); g.translate(x, y); g.rotate(r); g.scale(s, s); fn(); g.restore(); };
+export const line = (g, pts, w, c, o = {}) => { g.save(); g.strokeStyle = c; g.lineWidth = w; g.lineCap = g.lineJoin = 'round'; if (o.dash) g.setLineDash(o.dash); g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); if (o.close) g.closePath(); g.stroke(); g.restore(); };
+export const hills = (g, y, amp, f, p, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(-500, 1500); for (let x = -500; x <= 2500; x += 30) g.lineTo(x, y + Math.sin(x / f + p) * amp); g.lineTo(2500, 1500); g.fill(); };
+export const sky = (g, ...c) => R(g, -500, -400, 2920, 1900, LG(g, 0, 0, 0, 900, ...c));
+// photo mounted as a print with a paper border
+export const print = (g, im, cx, cy, w, h, o = {}) => at(g, cx, cy, o.r || 0, 1, () => { g.save(); shd(g, 44, 20, 0.45); R(g, -w / 2 - 16, -h / 2 - 16, w + 32, h + 32, o.paper || '#f6f0e2', 5); g.restore(); if (o.filter) g.filter = o.filter; cover(g, im, -w / 2, -h / 2, w, h, o.z || 1, o.fx ?? 0.5, o.fy ?? 0.5); g.filter = 'none'; });
+// text on its own paper strip, strip always fits the words
+export const strip = (g, s, x, y, size, o = {}) => { g.save(); g.font = `${o.weight || 700} ${size}px "${o.font || 'Cambria'}"`; const w = Math.min(o.max || 1500, g.measureText(s).width + size * 1.3), h = size * 1.6; g.translate(x, y); g.rotate(o.r || 0); g.save(); shd(g, 18, 8, 0.35); R(g, -w / 2, -h / 2, w, h, o.bg || '#f7ecd2', 8); g.restore(); fit(g, s, 0, size * 0.06, w - size * 0.8, size, o.c || '#2c2010', { font: o.font, weight: o.weight }); g.restore(); };
+export const tag = (g, s, x, y, size, sw = 0, o = {}) => at(g, x, y, sw, 1, () => { g.font = `700 ${size}px Cambria`; const w = g.measureText(s).width + size * 1.7, h = size * 1.8; line(g, [[0, -size * 1.6], [0, 0]], 5, '#6b4a22'); g.save(); shd(g, 18, 10, 0.4); P(g, [[-w / 2, size * 0.5], [-w / 2 + size * 0.6, 0], [w / 2 - size * 0.6, 0], [w / 2, size * 0.5], [w / 2, size * 0.5 + h], [-w / 2, size * 0.5 + h]], o.bg || '#e9cf94'); g.restore(); C(g, 0, size * 0.28, size * 0.16, '#6b4a22'); fit(g, s, 0, size * 0.5 + h * 0.5, w - size, size, '#33230e'); });
+export const cert = (g, cx, cy, w, r = 0, o = {}) => img(g, certC, cx, cy, w, { r, ...o });
+export const person = (g, x, y, s, col, o = {}) => at(g, x, y, 0, s, () => { C(g, 0, -150, 34, o.head || col); R(g, -46, -110, 92, 120, col, 40); R(g, -46, -40, 92, 50, col, 6); if (o.skirt) P(g, [[-44, -40], [44, -40], [74, 70], [-74, 70]], col); else R(g, -42, 0, 36, 90, col, 8), R(g, 6, 0, 36, 90, col, 8); });
+export const key = (g, x, y, r, s, col = '#c9a04e') => at(g, x, y, r, s, () => { g.save(); shd(g, 14, 8, 0.4); g.strokeStyle = LG(g, -60, -40, 60, 40, '#f3d58b', col, '#8d6a24'); g.lineWidth = 24; g.beginPath(); g.arc(-110, 0, 52, 0, 7); g.stroke(); R(g, -62, -11, 230, 22, g.strokeStyle, 6); R(g, 100, 6, 22, 46, g.strokeStyle, 4); R(g, 140, 6, 22, 34, g.strokeStyle, 4); g.restore(); });
