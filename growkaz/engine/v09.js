@@ -39,7 +39,7 @@ export const coin = (g, x, y, r = 44) => { g.fillStyle = GOLD; g.beginPath(); g.
 export function chair(g, x, y, s, col = NAVY) { g.save(); g.translate(x, y); g.scale(s, s); shadow(g, 0, 4, 150); for (const [a, b] of [[-95, -92], [95, 92]]) { seg(g, [[a, -150], [b, 0]], 22, INK); seg(g, [[a, -150], [b, 0]], 13, '#7a4a2c'); } box(g, -112, -390, 224, 215, '#8c5632', 30, 6); box(g, -82, -362, 164, 150, col, 20, 4); box(g, -130, -180, 260, 52, '#a2683c', 16, 6); g.restore(); }
 export function label(g, x, y, k, str, w = 280, size = 40, bg = NAVY, fg = PAPER) { if (k <= 0) return; at2(g, x, y, k, () => { box(g, -w / 2, -40, w, 80, bg, 10, 0); T(g, str, 0, 3, size, fg, SANS); }); }
 export function tag(g, x, y, k, str, w = 440, size = 76) { if (k <= 0) return; at2(g, x, y, k, () => { g.rotate(-0.04); box(g, -w / 2, -65, w, 130, GOLD, 14, 7); circle(g, -w / 2 + 34, 0, 14, PAPER); T(g, str, 20, 4, size, INK); }); }
-export const illus = (g) => T(g, 'illustrative', 1750, 1000, 28, INK, SANS, { stroke: 6, strokeColor: CREAM });
+export const illus = () => {};   // user 2026-12-02: no "illustrative" word on visuals (say it in the description)
 export function calendar(g, x, y, s, month, day, year) { at2(g, x, y, s, () => { box(g, -234, -232, 500, 520, 'rgba(16,21,34,.18)', 30, 0); box(g, -250, -250, 500, 520, CREAM, 28, 7); box(g, -250, -250, 500, 130, NAVY, 28, 7); g.fillStyle = NAVY; g.fillRect(-247, -165, 494, 42); for (const px of [-150, 150]) box(g, px - 16, -292, 32, 78, '#c9ced8', 14, 5); T(g, month, 0, -182, 52, PAPER); T(g, String(day), 0, 20, 200); T(g, String(year), 0, 188, 92, NAVY); }); }
 export const tree = (g, x, y, s) => at2(g, x, y, s, () => { shadow(g, 0, 4, 80); box(g, -12, -120, 24, 120, '#7a4a2c', 6, 4); for (const [a, b, r] of [[-40, -150, 55], [40, -155, 52], [0, -205, 62]]) { circle(g, a, b, r + 4, INK); circle(g, a, b, r, LEAF); } });
 export const fence = (g, x0, x1, y) => { seg(g, [[x0, y - 45], [x1, y - 45]], 10, PAPER2); for (let x = x0; x < x1; x += 56) box(g, x, y - 90, 24, 90, CREAM, 8, 3); };
@@ -57,3 +57,54 @@ export function cap(g, x, y, s) { at2(g, x, y, s, () => { box(g, -45, -5, 90, 45
 export function envelopeDoc(g, x, y, s, lines = 1) { at2(g, x, y, s, () => { box(g, -214, -276, 460, 590, 'rgba(0,0,0,.22)', 10, 0); box(g, -230, -295, 460, 590, CREAM, 10, 6); for (let i = 0; i < Math.round(11 * lines); i++) seg(g, [[-170, -225 + i * 42], [170 - (i % 3) * 70, -225 + i * 42]], 8, 'rgba(16,21,34,.3)'); }); }
 export function hourglass(g, x, y, s, k, t) { at2(g, x, y, s, () => { shadow(g, 0, 262, 190); for (const yy of [-270, 230]) box(g, -170, yy, 340, 40, '#8c5632', 12, 6); for (const px of [-145, 145]) box(g, px - 10, -230, 20, 460, '#7a4a2c', 6, 4); poly(g, [[-125, -230], [125, -230], [14, 0], [125, 230], [-125, 230], [-14, 0]], 'rgba(190,225,240,.7)', 7); const a = 1 - k; if (a > 0.02) poly(g, [[-110 * a, -200 * a - 8], [110 * a, -200 * a - 8], [8, -6], [-8, -6]], GOLD2, 0); poly(g, [[-115, 228], [115, 228], [0, 228 - 190 * k]], GOLD2, 0); if (k < 0.99) for (let i = 0; i < 6; i++) circle(g, Math.sin(i * 9 + t * 20) * 3, ((t * 380 + i * 36) % 210), 5, GOLD); }); }
 export function scale(g, x, y, s, tilt, left, right) { at2(g, x, y, s, () => { shadow(g, 0, 5, 200); box(g, -150, -45, 300, 45, '#7a4a2c', 10, 6); box(g, -18, -520, 36, 480, '#8c5632', 8, 6); const dx = Math.cos(tilt) * 560, dy = Math.sin(tilt) * 560; seg(g, [[-dx, -520 - dy], [dx, -520 + dy]], 30, INK); seg(g, [[-dx, -520 - dy], [dx, -520 + dy]], 18, GOLD); circle(g, 0, -520, 34, GOLD2); for (const [sx, sy, fn] of [[-dx, -520 - dy, left], [dx, -520 + dy, right]]) { seg(g, [[sx, sy], [sx - 170, sy + 260]], 6, INK); seg(g, [[sx, sy], [sx + 170, sy + 260]], 6, INK); box(g, sx - 210, sy + 255, 420, 34, '#c9ced8', 16, 6); g.save(); g.translate(sx, sy + 255); fn(); g.restore(); } }); }
+
+// ---------- director: smooth cinematic camera + depth (user 2026-12-02: "not presentation type") ----------
+// moves: [z0, fx0, fy0, z1, fx1, fy1, roll0, roll1] = zoom + focal point at start and end of the shot
+const MOVES = {
+  push: [1.01, 960, 540, 1.13, 960, 575, 0, 0], pull: [1.17, 960, 590, 1.02, 960, 540, 0, 0],
+  panR: [1.11, 862, 560, 1.11, 1058, 535, -0.004, 0.004], panL: [1.11, 1058, 560, 1.11, 862, 535, 0.004, -0.004],
+  rise: [1.13, 960, 605, 1.05, 960, 505, 0, 0], settle: [1.13, 930, 475, 1.03, 960, 548, -0.006, 0],
+  arcR: [1.06, 905, 555, 1.13, 1040, 560, -0.009, 0.006], arcL: [1.06, 1015, 555, 1.13, 880, 560, 0.009, -0.006],
+};
+const soft = (k) => k * k * k * (k * (k * 6 - 15) + 10);
+function blurred(g, px, fn) { g.save(); g.filter = `blur(${px}px)`; fn(); g.restore(); }
+// foreground layers in screen space: they travel faster than the scene, which gives depth
+const FG = {
+  none: () => {},
+  motes: (g, t) => { const r = rng(31); for (let i = 0; i < 34; i++) { const x = (r() * 2100 + t * (10 + r() * 28)) % 2100 - 90, y = (r() * 1200 - t * (6 + r() * 20) + 2400) % 1200 - 60; circle(g, x, y, 2 + r() * 5, alpha('#fff6d8', 0.25 + 0.3 * r())); } },
+  leaves: (g, t, ox) => blurred(g, 7, () => { for (const [bx, by, d] of [[10, 1070, 1], [1915, 20, -1]]) for (let i = 0; i < 9; i++) { g.save(); g.translate(bx + ox * 1.4 + d * (i * 24 - 40), by - d * ((i % 4) * 34) ); g.rotate(i * 0.7 + Math.sin(t * 1.4 + i) * 0.08); g.fillStyle = i % 2 ? '#3f6b40' : '#527f4c'; g.beginPath(); g.ellipse(0, 0, 96, 34, 0, 0, Math.PI * 2); g.fill(); g.restore(); } }),
+  desk: (g, t, ox) => blurred(g, 8, () => { circle(g, 1860 + ox * 1.6, 1075, 130, '#e4d6ba'); circle(g, 1860 + ox * 1.6, 1075, 88, '#4a2c1c'); seg(g, [[-60 + ox * 1.6, 1010], [250 + ox * 1.6, 1090]], 46, '#14213d'); }),
+  wheat: (g, t, ox) => blurred(g, 6, () => { for (const x0 of [-40, 1690]) for (let i = 0; i < 9; i++) { const x = x0 + i * 36 + ox * 1.7, sw = Math.sin(t * 2 + i) * 14; seg(g, [[x, 1140], [x + sw, 930 + (i % 3) * 36]], 12, '#8f6a18'); for (let j = 0; j < 3; j++) circle(g, x + sw, 930 + (i % 3) * 36 - j * 28, 22 - j * 3, '#d9a83a'); } }),
+  heads: (g, t, ox) => blurred(g, 9, () => { for (const [x, s] of [[90, 1], [1830, 1.1]]) { const bx = x + ox * 1.5 + Math.sin(t * 1.1 + x) * 6; circle(g, bx, 1010, 78 * s, '#1b2236'); g.fillStyle = '#1b2236'; g.beginPath(); g.ellipse(bx, 1180, 170 * s, 130 * s, 0, 0, Math.PI * 2); g.fill(); } }),
+  pillar: (g, t, ox) => blurred(g, 9, () => { g.fillStyle = '#cdbf9f'; g.fillRect(-120 + ox * 2.1, -40, 190, 1180); g.fillStyle = '#b4a583'; g.fillRect(-120 + ox * 2.1, -40, 50, 1180); }),
+};
+export function director(plan) {
+  return (id, def) => {
+    const [mv = 'push', fg = 'motes'] = plan[id] || [];
+    if (mv === 'still') { reg(id, def); return; }
+    reg(id, { ...def, draw(g, t, info) {
+      const m = MOVES[mv] || MOVES.push, k = soft(clamp(t / info.dur)), land = 1 + 0.045 * (1 - out(t / 0.6));
+      const z = 1 + (lerp(m[0], m[3], k) - 1) * 0.5 + (land - 1) * 0.4, mx = 960 * (1 - 1 / z), my = 540 * (1 - 1 / z);
+      let fx = clamp(lerp(m[1], m[4], k) + Math.sin(t * 0.9) * 6, 960 - mx, 960 + mx), fy = clamp(lerp(m[2], m[5], k) + Math.cos(t * 0.7) * 4, 540 - my, 540 + my);
+      for (const s of info.shot.sfx || []) if (s.name === 'impact' || s.name === 'hit') { const d = t - s.at; if (d > 0 && d < 0.4) { fx += Math.sin(d * 75) * 11 * (1 - d / 0.4); fy += Math.cos(d * 63) * 7 * (1 - d / 0.4); } }
+      g.save(); g.translate(960, 540); g.rotate(lerp(m[6], m[7], k)); g.scale(z, z); g.translate(-fx, -fy);
+      def.draw(g, t, info);
+      g.restore();
+      FG[fg]?.(g, t, (960 - fx) * z + (1 - k) * 22);
+    } });
+  };
+}
+
+// ---------- set dressing: fills a background with things that gently move ----------
+export function decor(g, kind, t) {
+  if (kind === 'study') {
+    box(g, 1480, 130, 340, 270, '#8c5632', 12, 7); box(g, 1500, 150, 300, 230, SKY, 6, 4); for (let i = 0; i < 2; i++) { const x = 1540 + ((t * 22 + i * 150) % 220); circle(g, x, 215 + i * 70, 26, '#f7fbfd'); circle(g, x + 28, 208 + i * 70, 32, '#f7fbfd'); } seg(g, [[1650, 150], [1650, 380]], 7, INK);
+    for (const y of [250, 440]) { box(g, 110, y, 400, 20, '#8c5632', 6, 4); for (let i = 0; i < 7; i++) { const h = 70 + ((i * 41 + y) % 55); box(g, 135 + i * 52, y - h, 38, h, [NAVY, GOLD, RED, LEAF][(i + y) % 4], 5, 4); } }
+    box(g, 1700, 760, 110, 140, '#c8794a', 18, 5); for (let i = 0; i < 5; i++) { const a = -1.6 + (i - 2) * 0.45 + Math.sin(t * 1.5 + i) * 0.05; seg(g, [[1755, 765], [1755 + Math.cos(a) * 130, 765 + Math.sin(a) * 130]], 9, '#4f7d4a'); circle(g, 1755 + Math.cos(a) * 140, 765 + Math.sin(a) * 140, 34, LEAF); }
+  } else if (kind === 'town') {
+    skyline(g, 880); for (const [x, s] of [[780, 0.62], [1080, 0.5], [1400, 0.7], [1760, 0.55]]) { house(g, x, 885, s * 0.75); tree(g, x + 150, 888, s); } fence(g, -60, 640, 890);
+  } else if (kind === 'vault') {
+    for (const y of [360, 620]) { box(g, 90, y, 380, 22, '#8b93a5', 6, 4); box(g, 1450, y, 380, 22, '#8b93a5', 6, 4); for (let i = 0; i < 3; i++) { block(g, 120 + i * 118, y - 58, 96, 52, i); block(g, 1480 + i * 118, y - 58, 96, 52, i + 1); } }
+    for (let i = 0; i < 4; i++) { const x = 560 + i * 260, y = 130 + Math.sin(t * 1.6 + i * 2) * 16; box(g, x, y, 90, 66, CREAM, 8, 4); seg(g, [[x + 16, y + 22], [x + 72, y + 22]], 6, GOLD3); seg(g, [[x + 16, y + 42], [x + 54, y + 42]], 6, GOLD3); }
+  }
+}
