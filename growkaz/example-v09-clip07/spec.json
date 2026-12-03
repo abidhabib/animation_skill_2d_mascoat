@@ -1,0 +1,9 @@
+{"title":"V09 Clip 7","dur":28.7,"set":"","music":[[0,16.4,"mystery",0.16],[16.4,28.7,"calm",0.16]],"shots":[
+["a",0,1.5,"First, the government","Capitol","cut",[],["city",-34]],
+["b",1.5,8.15,"15 million free","crates","fade",[],["city",-33]],
+["c",8.15,10.95,"40 percent","bar","fade",[[2.0,"kick",-20]],["roomtone",-34]],
+["d",10.95,16.45,"63 billion","adding machine","fade",[[0.1,"counter",-28],[1.5,"counter",-28],[3.0,"counter",-28]],["roomtone",-34]],
+["e",16.45,18.55,"very unlikely","tear","cut",[[0.85,"swish",-20]],["roomtone",-34]],
+["f",18.55,23.2,"charities deducted","crane","fade",[],["city",-33]],
+["g",23.2,25.5,"not public","envelope","fade",[[0.8,"footstep",-20]],["roomtone",-34]],
+["h",25.5,28.7,"guessing","crystal ball","fade",[],["hum",-35]]]}

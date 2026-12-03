@@ -1,0 +1,17 @@
+{"title":"V09 Clip 6","dur":49.8,"set":"","music":[[0,17.2,"sad",0.16],[17.2,40.1,"wonder",0.16],[40.1,49.8,"mystery",0.16]],"shots":[
+["a",0,1.85,"A billion is hard to feel","zeros","cut",[],["roomtone",-34]],
+["b",1.85,3.3,"stand in a field","field photo","fade",[],["wind",-31]],
+["c",3.3,9.05,"mines in the soil","soil cut","fade",[],["wind",-32]],
+["d",9.05,11.5,"a farmer's choice","gate","fade",[],["wind",-32]],
+["e",11.5,12.8,"leave it empty","weeds","cut",[],["wind",-31]],
+["f",12.8,14.75,"or risk his life","boot","cut",[],["wind",-33]],
+["g",14.75,17.25,"Howard is a farmer","farmer","fade",[],["wind",-33]],
+["h",17.25,23.05,"remote demining machines","machine","fade",[[1.9,"kick",-24],[3.8,"kick",-24]],["hum",-32]],
+["i",23.05,25.5,"farm machinery","tractor","fade",[],["hum",-34]],
+["j",25.5,34.95,"800 and 175 million","squares","fade",[],["roomtone",-34]],
+["k",34.95,37.5,"what a block can become","sprout","fade",[],["wind",-34]],
+["l",37.5,40.1,"walk into again","sunset photo","fade",[],["wind",-32]],
+["m",40.1,42.2,"weight of the job","stone","fade",[[0.6,"kick",-20]],["roomtone",-34]],
+["n",42.2,45.65,"faster than governments","boats","fade",[],["wind",-30]],
+["o",45.65,48.2,"right direction","compass","fade",[],["roomtone",-34]],
+["p",48.2,49.8,"hold that question","pin","cut",[[0.45,"footstep",-22]],["roomtone",-34]]]}
