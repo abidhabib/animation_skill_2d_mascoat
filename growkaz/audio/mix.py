@@ -61,6 +61,10 @@ def main():
         mus *= db(v_rms + mcfg.get("gainDb", -17) - rms_db(mus))
         menv = envelope(voice, 0.08, mcfg.get("duckRel", 0.45)) if mcfg.get("duckRel") else env
         mus *= db(mcfg.get("duckDb", -9) * menv)[:, None]
+        if mcfg.get("tailLiftDb"):   # editor's swell: after the last word the music rises so the clip ends on music, not on a drop (V10 patch)
+            loud = np.where(np.abs(voice).mean(1) > db(-38))[0]; last = loud[-1] if len(loud) else n
+            ramp = np.clip((np.arange(n) - last + secs(0.15)) / secs(0.7), 0, 1); ramp = np.sin(ramp * np.pi / 2) ** 2
+            mus *= db(mcfg["tailLiftDb"] * ramp)[:, None]
         mix += mus
     # ---- sfx + ambience
     scfg = cfg.get("sfx", {}) or {}
