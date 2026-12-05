@@ -23,6 +23,7 @@ mkdir -p "$STUDIO/engine/cast19"; cp -f "$HERE/engine/cast19/"* "$STUDIO/engine/
 cp -f "$HERE/render.mjs" "$STUDIO/render.mjs"
 mkdir -p "$STUDIO/engine/sets"; cp -f "$HERE/sets/"*.js "$STUDIO/engine/sets/" 2>/dev/null || true
 mkdir -p "$STUDIO/engine/sets3d"; cp -f "$HERE/sets3d/"*.js "$STUDIO/engine/sets3d/" 2>/dev/null || true   # soft cartoon 3D sets (three-toon.js)
+mkdir -p "$STUDIO/audio"; cp -f "$HERE/audio/"*.py "$STUDIO/audio/" 2>/dev/null || true   # mix.py patch: music fadeOut/duckDb/duckRel (2026-12-05)
 cd "$STUDIO"
 [ -d node_modules/three ] || npm install --no-audit --no-fund
 python3 -c "import numpy, scipy" 2>/dev/null || python3 -m pip install numpy scipy faster-whisper
