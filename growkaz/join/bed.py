@@ -1,6 +1,6 @@
 # bed.py: ONE continuous music bed for a whole video, sliced per clip, so clips never fade out / restart (user 2026-12-05:
 # "on end become low and then start ... be a good audio editor").  Each clip's config.json then uses
-#   "music": {"enabled": true, "file": "input/music_bed.wav", "fadeOut": 0, "duckDb": -6, "duckRel": 1.2, "gainDb": -18}
+#   "music": {"enabled": true, "file": "input/music_bed.wav", "fadeOut": 0, "duckDb": -6, "duckRel": 1.2, "gainDb": -18, "tailLiftDb": 10}
 # usage: python bed.py "<video folder>" <prefix e.g. v10> "mood:fromClip,mood:fromClip,..." [intensity]
 #   e.g. python bed.py "V10 - Bitcoin AI Fear" v10 "mystery:1,calm:10,sad:18" 0.35
 import sys, os, json, subprocess
@@ -29,7 +29,7 @@ os.makedirs(ROOT + vid + "/audio", exist_ok=True); write_wav(ROOT + vid + "/audi
 for n, (o, d) in enumerate(zip(off, dur), 1):
     P = f"{G}/projects/{pfx}-clip{n:02d}"
     if not os.path.isdir(P): continue
-    write_wav(P + "/input/music_bed.wav", bed[secs(o): secs(o + d + 0.6)])
-    c = json.load(open(P + "/config.json")); c["music"] = {"enabled": True, "file": "input/music_bed.wav", "fadeOut": 0, "duckDb": -6, "duckRel": 1.2, "gainDb": -18}
+    write_wav(P + "/input/music_bed.wav", bed[secs(o): secs(o + d + 2.5)])   # 2.5: room for a musical tail after the last word
+    c = json.load(open(P + "/config.json")); c["music"] = {"enabled": True, "file": "input/music_bed.wav", "fadeOut": 0, "duckDb": -6, "duckRel": 1.2, "gainDb": -18, "tailLiftDb": 10}
     json.dump(c, open(P + "/config.json", "w"), indent=1); print("clip", n, "offset", round(o, 2))
 print("bed", round(total, 1), "s", plan)
