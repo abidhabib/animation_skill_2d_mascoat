@@ -24,3 +24,7 @@ The user saw flicker in Brain City clips 2-7 and said: **upcoming videos must no
 2. **Video scan (after render):** `python tools/flickercheck.py "renders/<clip>.mp4" <outdir>`. It cancels camera motion with optical flow, then marks pixels that jump for one frame and come back. Remaining spikes must be intended events (a pop, a flip, a light switching on). Look at the saved crops.
 
 The tools live in `_Studio Kit/tools/` (copies) and in `Brain City - Focus/tools/` (working versions). `zaudit.html` imports a project's `clipworld*.js` and `shots/*.js`; adjust its importmap path to the project's `lib/` folder.
+
+## Added 2026-12-10 (Brain City clips 8-10)
+- **Small puppets** (scaled down, like Neuro at 0.22): their paper layers shrink with them and end up < 0.5 mm apart. In front view, after posing, multiply `group.scale.z` by 4 (invisible head-on) so the layers stay apart.
+- **Nothing drives through an overlay.** When a deck/lane/patch is laid over roads, stop the traffic on every road that passes under it (filter those roads into the `skip` list).
