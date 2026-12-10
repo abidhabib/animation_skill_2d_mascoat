@@ -28,3 +28,9 @@ The tools live in `_Studio Kit/tools/` (copies) and in `Brain City - Focus/tools
 ## Added 2026-12-10 (Brain City clips 8-10)
 - **Small puppets** (scaled down, like Neuro at 0.22): their paper layers shrink with them and end up < 0.5 mm apart. In front view, after posing, multiply `group.scale.z` by 4 (invisible head-on) so the layers stay apart.
 - **Nothing drives through an overlay.** When a deck/lane/patch is laid over roads, stop the traffic on every road that passes under it (filter those roads into the `skip` list).
+
+## Added 2026-12-10 (Brain City clips 11-15)
+- **Cars never drive through each other.** Background traffic on crossing roads meets at junctions. Call a resolver once per frame after the shot places its cars (Brain City: `resolveCars(W)` in `clip11/src/shots/kit11.js`): the lower-priority car (city traffic last) shrinks smoothly and grows back, so `zaudit` can be at 0 with traffic on.
+- **A shrunk model brings its own flush faces closer.** Parts that sit 2 mm proud at full size (wheel caps on a car body) are 0.4 mm apart at 20 % scale. Hide those small parts while the model is below half size.
+- **Squeeze nothing.** To shorten a strip with stones/details on it, shrink only its base and hide the details past the cut; scaling the whole group pushes details into each other.
+- **Props never stand in a lane.** Before traffic runs on a road, clear decor and poles within the lane width plus 1 cm of it.
