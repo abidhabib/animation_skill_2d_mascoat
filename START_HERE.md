@@ -12,6 +12,9 @@ From V02 Clip 19 on, clips are made with the **GrowKaz engine + our own cast** (
 read `growkaz/README.md` and run `bash "_Studio Kit/growkaz/setup-studio.sh"` once per session/machine. Per clip: Fish voice -> `growkaz/gk-clip.sh init N` -> write shots -> `gk-clip.sh sheet N` -> `gk-clip.sh render N`.
 Main narrator facty (see channels/*.md; Abid's Fav retired), side characters bookmarked voices; style `cozy`; smooth eased camera; numbers glow on heads. The HyperFrames kit below stays for older clips and Shorts.
 
+## 0c. NO FLICKER (user 2026-12-10)
+No video may flicker. Read `NO_FLICKER.md`: no two faces in one plane (1.5 mm+ apart), render 3D at 2x, soft 4096 shadows, nothing shaking faster than 3 Hz, simple 2D pieces over fragile 3D stacks. Run `tools/zaudit.sh` before and `tools/flickercheck.py` after every render.
+
 ## 0b. CURRENT DEFAULTS (approved by the user 2026-11-19 after Short 1, "perfect") - follow these for every new video and Short
 - **Animation = KIT V2** (LIBRARY.md "KIT V2", "Cinematic shots, not slides", "User rules from Short 1 review"): the user's own hero (`role:"abid"`, automatic for a char named hero), cast `role`s, camera `shots`, zoom-through transitions, every narration beat shows its own picture, varied places, no random weather, 9:16 safe zone. Reference build: `specs/short1_v2.json` -> `renders/Short 1.mp4`.
 - **Voice-over = Fish Audio** (VOICES.md top block "CURRENT MAIN VOICE + HARD RULES", then "DOWNLOADING"): main character/narrator = the user's updated "Elliot" (id `22e3589fe5f14a8d8f5a5a23644b3cd7`), Text to Speech Speed 1.1x, NO tags at all, always the 1st generation (older take), commas not many `...`; CTA lines 1.0x; other characters in their own voices at 1.0x; Claude downloads the audio itself (history audio links + curl); join with `NOSLOW=1 fishjoin.py`, then `new-clip.sh` (word timing + lip sync).

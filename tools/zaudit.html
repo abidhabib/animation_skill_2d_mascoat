@@ -1,0 +1,54 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Z-fight audit: finds pairs of visible flat faces that sit at the same height/plane and overlap (they flicker in renders).
+     usage (server at the Brain City folder): tools/zaudit.html?clip=clip07&world=clipworld5.js&shot=clip07.js&dur=34.7&step=0.5
+     Result goes into <pre id="out"> (read with chrome --dump-dom, see tools/zaudit.sh). -->
+<script type="importmap">{"imports":{"three":"../clip05/lib/three.module.js","three/addons/":"../clip05/lib/jsm/"}}</script>
+</head><body><pre id="out">running</pre>
+<script type="module">
+import * as THREE from 'three';
+const q = new URLSearchParams(location.search), clip = q.get('clip');
+const out = document.getElementById('out');
+try {
+  const { buildWorld } = await import(`../${clip}/src/${q.get('world')}`);
+  const { evaluate, DURATION } = await import(`../${clip}/src/shots/${q.get('shot')}`);
+  const dur = +(q.get('dur') || DURATION || 30), step = +(q.get('step') || 0.5), EPS = +(q.get('eps') || 0.0004);
+  const W = buildWorld();
+  const found = new Map(), v = new THREE.Vector3();
+  const label = (o) => { const p = []; let x = o; while (x && x !== W.scene && p.length < 4) { p.push(x.name || x.type); x = x.parent; } const m = Array.isArray(o.material) ? o.material[0] : o.material; const wp = new THREE.Vector3(); o.getWorldPosition(wp); return p.reverse().join('/') + '[' + (o.geometry?.type || '') + ' ' + (m?.color ? '#' + m.color.getHexString() : '') + (o.geometry?.parameters?.width ? ' w' + (+o.geometry.parameters.width).toFixed(3) : '') + (o.geometry?.parameters?.height ? ' h' + (+o.geometry.parameters.height).toFixed(3) : '') + (o.geometry?.parameters?.depth ? ' d' + (+o.geometry.parameters.depth).toFixed(3) : '') + ' @' + [wp.x, wp.y, wp.z].map((n) => n.toFixed(3)).join(',') + ']'; };
+  // vertices of a mesh lying on one face of its world box
+  // does the mesh really have a flat face on this side of its world box (3+ vertices there, spread over an area, not a curve's edge line)?
+  const onFace = (it, ax, side, val) => { if (!it.vs) { const pa = it.o.geometry.attributes.position, a = []; for (let i = 0; i < pa.count; i++) { v.fromBufferAttribute(pa, i).applyMatrix4(it.o.matrixWorld); a.push(v.x, v.y, v.z); } it.vs = a; }
+    const b1 = (ax + 1) % 3, b2 = (ax + 2) % 3; let n = 0, lo1 = 1e9, hi1 = -1e9, lo2 = 1e9, hi2 = -1e9;
+    for (let i = 0; i < it.vs.length; i += 3) if (Math.abs(it.vs[i + ax] - val) < EPS * 0.5) { n++; lo1 = Math.min(lo1, it.vs[i + b1]); hi1 = Math.max(hi1, it.vs[i + b1]); lo2 = Math.min(lo2, it.vs[i + b2]); hi2 = Math.max(hi2, it.vs[i + b2]); }
+    return n >= 3 && hi1 - lo1 > 0.003 && hi2 - lo2 > 0.003; };
+  for (let t = 0; t <= dur; t += step) {
+    evaluate(W, Math.min(t, dur - 0.01)); W.scene.updateMatrixWorld(true);
+    const items = [];
+    W.scene.traverseVisible((o) => { if (!o.isMesh || !o.geometry?.attributes?.position) return; const m = Array.isArray(o.material) ? o.material[0] : o.material; if (!m || m.visible === false || (m.transparent && m.opacity < 0.1) || m.colorWrite === false) return;
+      const g = o.geometry.type, flat = /Plane|Shape|Circle/.test(g); let nrm = null;
+      if (flat && o.geometry.attributes.normal) nrm = new THREE.Vector3().fromBufferAttribute(o.geometry.attributes.normal, 0).transformDirection(o.matrixWorld);
+      items.push({ o, bb: new THREE.Box3().setFromObject(o, true), off: !!m.polygonOffset, col: (m.color ? m.color.getHexString() : '') + (m.emissive ? m.emissive.getHexString() : '') + (m.map ? m.map.uuid : '') + (m.emissiveMap ? m.emissiveMap.uuid : ''), nrm, single: m.side === THREE.FrontSide }); });
+    const AX = ['x', 'y', 'z'];
+    for (let ax = 0; ax < 3; ax++) for (const side of ['max', 'min']) {
+      const k = AX[ax], o1 = AX[(ax + 1) % 3], o2 = AX[(ax + 2) % 3];
+      const s = items.map((it) => ({ it, val: it.bb[side][k] })).sort((a, b) => a.val - b.val);
+      for (let i = 0; i < s.length; i++) for (let j = i + 1; j < s.length && s[j].val - s[i].val < EPS; j++) {
+        const A = s[i].it, B = s[j].it; if (A.o === B.o || A.o.geometry === B.o.geometry || (A.off !== B.off) || A.col === B.col) continue; // same look: a fight there is invisible
+        if (A.nrm && B.nrm && A.single && B.single && A.nrm.dot(B.nrm) < -0.5) continue; // back-to-back card faces
+        { const fn = new THREE.Vector3(); fn.setComponent(ax, side === 'max' ? 1 : -1); // a solid's face meeting a one-sided card that faces away from it = hidden contact
+          if (A.nrm && !B.nrm && A.nrm.dot(fn) < -0.5) continue; if (B.nrm && !A.nrm && B.nrm.dot(fn) < -0.5) continue;
+          if (A.nrm && !B.nrm && Math.abs(A.nrm.dot(fn)) < 0.5) continue; if (B.nrm && !A.nrm && Math.abs(B.nrm.dot(fn)) < 0.5) continue; }
+        if (side === 'min' && k === 'y' && !q.get('bottoms')) continue; // bottoms resting on things are never seen
+        const w1 = Math.min(A.bb.max[o1], B.bb.max[o1]) - Math.max(A.bb.min[o1], B.bb.min[o1]), w2 = Math.min(A.bb.max[o2], B.bb.max[o2]) - Math.max(A.bb.min[o2], B.bb.min[o2]);
+        if (w1 < 0.004 || w2 < 0.004) continue;
+        if (!onFace(A, ax, side, s[i].val) || !onFace(B, ax, side, s[j].val)) continue;
+        const key = (label(A.o) + ' <> ' + label(B.o) + ' ' + side + k).replace(/ @[-0-9.,]+/g, '');
+        if (!found.has(key)) found.set(key, { t: +t.toFixed(2), face: side + k.toUpperCase(), gap: +(s[j].val - s[i].val).toFixed(5),
+          at: [0, 1, 2].map((d) => +(((Math.max(A.bb.min[AX[d]], B.bb.min[AX[d]]) + Math.min(A.bb.max[AX[d]], B.bb.max[AX[d]])) / 2).toFixed(3))), area: +(w1 * w2).toFixed(5), a: label(A.o), b: label(B.o) });
+      }
+    }
+  }
+  const list = [...found.values()].sort((a, b) => b.area - a.area);
+  out.textContent = 'ZAUDIT ' + JSON.stringify({ clip, pairs: list.length, list });
+} catch (e) { out.textContent = 'ZAUDIT ERROR ' + e.stack; }
+</script></body></html>
